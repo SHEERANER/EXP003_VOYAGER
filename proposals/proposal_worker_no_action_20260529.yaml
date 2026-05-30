@@ -1,0 +1,26 @@
+# Proposal: Takeover Trigger — Worker No-Action Loop
+# Generated: 2026-05-29T06:13+08:00
+
+severity: CRITICAL
+source: recovery_monitor_check.py
+
+summary: >
+  The worker has been stuck in a no-action loop for 3 consecutive ticks
+  without producing any artifact. The last tick was T_20260528_133000_adv099-go-check.
+  The takeover_trigger.yaml was written at May 28 13:40 but no resolution
+  appears to have occurred as of May 29 06:13.
+
+trigger_file: runtime/takeover_trigger.yaml
+reason: "Worker no-action loop: 3 consecutive ticks without artifact"
+consecutive_no_action_ticks: 3
+last_tick_id: T_20260528_133000_adv099-go-check
+
+recommended_action: >
+  TaskCompiler should create a diagnostic or unblock task. The worker appears
+  to be stuck on adv099-go-check with no forward progress for ~17 hours.
+
+additional_notes:
+  - protect_sota: CLEAR (no protection conflicts)
+  - active_task_consistency: CONSISTENT (no issues)
+  - Running python processes are all hermes-agent related, no training/worker process visible
+  - This may indicate the worker process itself has stopped or is hung

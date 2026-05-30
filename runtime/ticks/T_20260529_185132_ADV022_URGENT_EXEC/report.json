@@ -1,0 +1,22 @@
+{
+  "tick_id": "T_20260529_185132_ADV022_URGENT_EXEC",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "status": "done",
+  "completed_at": "2026-05-29T18:51:35.348772+00:00",
+  "artifacts": [
+    {
+      "requested_path": "output/full_pipeline_test.json",
+      "resolved_path": "output/full_pipeline_test.json",
+      "resolved": true,
+      "mtime": "2026-05-29T18:51:07.378948+00:00",
+      "size": 2624,
+      "sha256": "f07b85ba89938abe2201388c8055ae5587ea191eaddc9266e2ba236b20e3ab32"
+    }
+  ],
+  "note": "",
+  "claim": {
+    "task_id": "ADV022_URGENT_EXEC",
+    "agent": "worker",
+    "claimed_at": "2026-05-29T18:51:32.126687+00:00"
+  }
+}

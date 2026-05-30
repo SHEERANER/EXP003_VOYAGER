@@ -1,0 +1,35 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "task_id": "TC_DIAG_VOYAGER_TKOVR",
+  "action_type": "RUN_COMMAND",
+  "objective": "VOYAGER takeover diagnostic: check pipeline quality, benchmark C false positives, druggability data freshness, GPU/process status. Write to reports/taskcompiler/diag_voyager_tkovr.txt.",
+  "allowed_read_files": [
+    "phase2_pipeline/layer3_cellcomm.py",
+    "phase2_pipeline/layer5_narrative.py"
+  ],
+  "allowed_write_files": [
+    "reports/taskcompiler/diag_voyager_tkovr.txt"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "cd /data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER && python3 -c \"\nimport os, json, subprocess, glob\nreport = []\nreport.append('=== VOYAGER Takeover Diagnostic ===')\nreport.append('')\n\n# 1. Pipeline quality (STATUS.yaml)\nstatus_path = 'STATUS.yaml'\nif os.path.exists(status_path):\n    with open(status_path) as f:\n        content = f.read()\n    # extract current quality\n    for line in content.split(chr(10)):\n        if 'current_value' in line:\n            report.append(f'STATUS: {line.strip()}')\n        if 'reached' in line:\n            report.append(f'Target reached: {line.strip()}')\n        if 'last_updated' in line:\n            report.append(f'Last updated: {line.strip()}')\nelse:\n    report.append('STATUS.yaml: MISSING')\n\n# 2. Benchmark C check\nbench_c = 'benchmarks/benchmark_c_hallucination.json'\nif os.path.exists(bench_c):\n    try:\n        with open(bench_c) as f:\n            data = json.load(f)\n        report.append(f'Benchmark C: {json.dumps(data)[:200]}')\n    except Exception as e:\n        report.append(f'Benchmark C: PARSE FAIL {e}')\nelse:\n    report.append(f'Benchmark C: MISSING at {bench_c}')\n\n# 3. Druggability data freshness (layer4)\nl4_path = 'phase2_pipeline/layer4_druggability.py'\nif os.path.exists(l4_path):\n    mtime = os.path.getmtime(l4_path)\n    import datetime\n    age_h = (datetime.datetime.now().timestamp() - mtime) / 3600\n    report.append(f'layer4_druggability.py: {age_h:.1f}h old')\nelse:\n    report.append('layer4_druggability.py: MISSING')\n\n# 4. Hallucination guard check\nl5_path = 'phase2_pipeline/layer5_narrative.py'\nif os.path.exists(l5_path):\n    with open(l5_path) as f:\n        l5 = f.read()\n    has_verify = 'disease_associated_genes' in l5\n    has_snp_kg = 'SNP' in l5 or 'snp_kg' in l5.lower()\n    report.append(f'layer5: has_disease_assoc={has_verify}, has_SNP_KG_check={has_snp_kg}')\nelse:\n    report.append('layer5_narrative.py: MISSING')\n\n# 5. Process/GPU\nr = subprocess.run(['pgrep', '-af', 'VOYAGER'], capture_output=True, text=True)\nreport.append(f'Running processes: {r.stdout.strip() or \\\"NONE\\\"}'[:200])\n\nr2 = subprocess.run(['nvidia-smi', '--query-gpu=index,utilization.gpu', '--format=csv,noheader'], capture_output=True, text=True)\nreport.append(f'GPU: {r2.stdout.strip()[:200]}')\n\n# 6. Pending cards\npending = len(glob.glob('task_cards/pending/*.yaml'))\nclaimed = len(glob.glob('task_cards/claimed/*.yaml'))\nreport.append(f'Task cards: pending={pending}, claimed={claimed}')\n\nout = chr(10).join(report)\nprint(out)\nos.makedirs('reports/taskcompiler', exist_ok=True)\nwith open('reports/taskcompiler/diag_voyager_tkovr.txt', 'w') as f:\n    f.write(out)\n\" 2>&1"
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Diagnostic: check STATUS, benchmark JSON, file freshness, process list, GPU. No code changes."
+  },
+  "training_allowed": false,
+  "mentor_ref": "#101 takeover trigger: Worker no-action loop, verify pipeline state and remaining gaps",
+  "status": "claimed",
+  "created_at": "2026-05-28T22:30:00+00:00",
+  "claimed_by": "worker",
+  "tick_id": "T_20260528_225041_TC_DIAG_VOYAGER_TKOVR",
+  "claimed_at": "2026-05-28T22:50:41.119363+00:00"
+}

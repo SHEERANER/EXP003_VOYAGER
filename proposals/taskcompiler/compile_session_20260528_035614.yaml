@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-05-28T03:56:14.428484+00:00",
+  "project_id": "EXP003_VOYAGER",
+  "summary": {
+    "has_project_brief": true,
+    "has_evolution_tree": false,
+    "has_result_registry": false,
+    "has_mentor_advice": true,
+    "active_advice_entries": 3,
+    "has_takeover_trigger": true
+  },
+  "cards_written": [
+    "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/task_cards/pending/adv101-diagnose-noaction.short.yaml",
+    "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/task_cards/pending/adv102-fix-hallucination-guard.short.yaml",
+    "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/task_cards/pending/adv103-refresh-druggability.short.yaml"
+  ]
+}

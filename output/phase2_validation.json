@@ -1,0 +1,294 @@
+{
+  "checks": {
+    "table_count_check": {
+      "pass": true,
+      "expected": [
+        "gene_gene_edges",
+        "gene_go_edges",
+        "gene_nodes",
+        "go_nodes",
+        "snp_gene_edges",
+        "snp_nodes"
+      ],
+      "actual": [
+        "gene_gene_edges",
+        "gene_go_edges",
+        "gene_nodes",
+        "go_nodes",
+        "snp_gene_edges",
+        "snp_nodes",
+        "sqlite_sequence"
+      ],
+      "missing": [],
+      "extra": [
+        "sqlite_sequence"
+      ]
+    },
+    "column_check": {
+      "pass": true,
+      "details": {
+        "snp_nodes": {
+          "pass": true,
+          "expected": [
+            "node_idx",
+            "rs_id"
+          ],
+          "actual": [
+            "node_idx",
+            "rs_id"
+          ]
+        },
+        "gene_nodes": {
+          "pass": true,
+          "expected": [
+            "node_idx",
+            "gene_symbol"
+          ],
+          "actual": [
+            "node_idx",
+            "gene_symbol"
+          ]
+        },
+        "go_nodes": {
+          "pass": true,
+          "expected": [
+            "node_idx",
+            "go_id",
+            "go_type"
+          ],
+          "actual": [
+            "node_idx",
+            "go_id",
+            "go_type"
+          ]
+        },
+        "snp_gene_edges": {
+          "pass": true,
+          "expected": [
+            "id",
+            "snp_idx",
+            "gene_idx",
+            "method"
+          ],
+          "actual": [
+            "id",
+            "snp_idx",
+            "gene_idx",
+            "method"
+          ]
+        },
+        "gene_gene_edges": {
+          "pass": true,
+          "expected": [
+            "id",
+            "gene_idx_a",
+            "gene_idx_b",
+            "method"
+          ],
+          "actual": [
+            "id",
+            "gene_idx_a",
+            "gene_idx_b",
+            "method"
+          ]
+        },
+        "gene_go_edges": {
+          "pass": true,
+          "expected": [
+            "id",
+            "gene_idx",
+            "go_idx",
+            "go_type",
+            "method"
+          ],
+          "actual": [
+            "id",
+            "gene_idx",
+            "go_idx",
+            "go_type",
+            "method"
+          ]
+        }
+      }
+    },
+    "node_count_check": {
+      "pass": true,
+      "details": {
+        "snp_nodes": {
+          "expected": 784256,
+          "actual": 784256
+        },
+        "gene_nodes": {
+          "expected": 23737,
+          "actual": 23737
+        },
+        "go_nodes": {
+          "expected": 44085,
+          "actual": 44085
+        }
+      }
+    },
+    "orphan_node_check": {
+      "pass": true,
+      "snp_orphans": 121962,
+      "gene_orphans": 0,
+      "go_orphans": 31958,
+      "orphan_pct": 18.06
+    },
+    "duplicate_edge_check": {
+      "pass": true,
+      "details": {
+        "snp_gene_edges": {
+          "dup_groups": 0,
+          "total": 8629515,
+          "pass": true
+        },
+        "gene_gene_edges": {
+          "dup_groups": 0,
+          "total": 2330109,
+          "pass": true
+        },
+        "gene_go_edges": {
+          "dup_groups": 0,
+          "total": 116610,
+          "pass": true
+        }
+      }
+    },
+    "index_check": {
+      "pass": true,
+      "expected": [
+        "idx_snp_rs_id",
+        "idx_gene_symbol",
+        "idx_go_id",
+        "idx_go_type",
+        "idx_sge_snp",
+        "idx_sge_gene",
+        "idx_gge_a",
+        "idx_gge_b",
+        "idx_ggoe_gene",
+        "idx_ggoe_go"
+      ],
+      "actual": [
+        "sqlite_autoindex_go_nodes_1",
+        "sqlite_autoindex_snp_gene_edges_1",
+        "sqlite_autoindex_gene_gene_edges_1",
+        "sqlite_autoindex_gene_go_edges_1",
+        "idx_snp_rs_id",
+        "idx_gene_symbol",
+        "idx_go_id",
+        "idx_go_type",
+        "idx_sge_snp",
+        "idx_sge_gene",
+        "idx_gge_a",
+        "idx_gge_b",
+        "idx_ggoe_gene",
+        "idx_ggoe_go"
+      ],
+      "missing": []
+    },
+    "data_type_check": {
+      "pass": true,
+      "details": {
+        "snp_nodes": {
+          "pass": true,
+          "expected": {
+            "node_idx": "INTEGER",
+            "rs_id": "TEXT"
+          },
+          "actual": {
+            "node_idx": "INTEGER",
+            "rs_id": "TEXT"
+          }
+        },
+        "gene_nodes": {
+          "pass": true,
+          "expected": {
+            "node_idx": "INTEGER",
+            "gene_symbol": "TEXT"
+          },
+          "actual": {
+            "node_idx": "INTEGER",
+            "gene_symbol": "TEXT"
+          }
+        },
+        "go_nodes": {
+          "pass": true,
+          "expected": {
+            "node_idx": "INTEGER",
+            "go_id": "TEXT",
+            "go_type": "TEXT"
+          },
+          "actual": {
+            "node_idx": "INTEGER",
+            "go_id": "TEXT",
+            "go_type": "TEXT"
+          }
+        },
+        "snp_gene_edges": {
+          "pass": true,
+          "expected": {
+            "snp_idx": "INTEGER",
+            "gene_idx": "INTEGER",
+            "method": "TEXT"
+          },
+          "actual": {
+            "id": "INTEGER",
+            "snp_idx": "INTEGER",
+            "gene_idx": "INTEGER",
+            "method": "TEXT"
+          }
+        },
+        "gene_gene_edges": {
+          "pass": true,
+          "expected": {
+            "gene_idx_a": "INTEGER",
+            "gene_idx_b": "INTEGER",
+            "method": "TEXT"
+          },
+          "actual": {
+            "id": "INTEGER",
+            "gene_idx_a": "INTEGER",
+            "gene_idx_b": "INTEGER",
+            "method": "TEXT"
+          }
+        },
+        "gene_go_edges": {
+          "pass": true,
+          "expected": {
+            "gene_idx": "INTEGER",
+            "go_idx": "INTEGER",
+            "go_type": "TEXT",
+            "method": "TEXT"
+          },
+          "actual": {
+            "id": "INTEGER",
+            "gene_idx": "INTEGER",
+            "go_idx": "INTEGER",
+            "go_type": "TEXT",
+            "method": "TEXT"
+          }
+        }
+      }
+    },
+    "edge_count_check": {
+      "pass": true,
+      "details": {
+        "snp_gene_edges": {
+          "expected": 8629515,
+          "actual": 8629515
+        },
+        "gene_gene_edges": {
+          "expected": 2330109,
+          "actual": 2330109
+        },
+        "gene_go_edges": {
+          "expected": 116610,
+          "actual": 116610
+        }
+      }
+    }
+  },
+  "status": "done",
+  "overall_pass": true
+}

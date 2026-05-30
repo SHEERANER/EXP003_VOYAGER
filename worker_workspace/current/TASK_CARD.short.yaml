@@ -1,0 +1,35 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "task_id": "ADV022_URGENT_EXEC",
+  "action_type": "RUN_COMMAND",
+  "objective": "ADV-022 URGENT: Pipeline re-run. ADV-021 code fix already applied. Worker stuck ~12h — this is escalated re-assignment. Expected quality ~0.846 > 0.8 target. ONE STEP.",
+  "allowed_read_files": [
+    "scripts/full_pipeline_test.py",
+    "output/full_pipeline_test.json",
+    "output/layer5_narrative.json",
+    "output/layer1_benchmark.json",
+    "agent_control.yaml",
+    "meeting_notes.md"
+  ],
+  "allowed_write_files": [
+    "meeting_notes.md",
+    "agent_control.yaml"
+  ],
+  "forbidden_globs": [
+    "task_cards/claimed/**",
+    "worker_workspace/**"
+  ],
+  "success_check": {
+    "command": "cd /data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER && python3 scripts/full_pipeline_test.py 2>&1 && echo '===QUALITY===' && python3 -c \"import json; d=json.load(open('output/full_pipeline_test.json')); print(f'quality={d[\\\"full_pipeline_quality\\\"]} met={d[\\\"quality_met\\\"]}')\""
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "1-step execution. Code fix already applied. Expected quality ~0.846."
+  },
+  "training_allowed": false,
+  "source_advice_ids": [22],
+  "status": "pending",
+  "created_at": "2026-05-30T10:00:00+08:00",
+  "must_change_files": ["meeting_notes.md"],
+  "allowed_update_agent_control": true
+}

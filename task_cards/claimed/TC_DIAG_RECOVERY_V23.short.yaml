@@ -1,0 +1,39 @@
+{
+  "project_id": "EXP001_GRIDNet",
+  "task_id": "TC_DIAG_RECOVERY_V23",
+  "action_type": "RUN_COMMAND",
+  "objective": "DIAGNOSTIC: Check GPU availability, disk space, Python environment, and verify V20d SOTA model checkpoint exists. This unblocks the takeover trigger (consecutive_no_action >= 3) by confirming infrastructure readiness for EMA+tune+KNN30+CosineLR training.",
+  "allowed_read_files": [
+    "STATUS.yaml",
+    "summaries/mentor_advice.current.yaml",
+    "summaries/project_brief.yaml"
+  ],
+  "allowed_write_files": [
+    "diagnostics/takeover_recovery_check.txt"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "test -f diagnostics/takeover_recovery_check.txt && grep -q 'READY' diagnostics/takeover_recovery_check.txt"
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Simple diagnostic: check GPU count with nvidia-smi, disk with df -h, Python env, and whether V20d model dir exists. Write READY/FAIL summary."
+  },
+  "training_allowed": false,
+  "status": "claimed",
+  "created_at": "2026-05-28T18:47:00.000000+00:00",
+  "mentor_ref": "#90 DEADLOCK ESCALATION: takeover trigger active, GPUs idle >24h",
+  "run_spec": {
+    "command": "cd /data/zhangshichen/jiuxing/research/experiments/EXP001_GRIDNet && nvidia-smi -L > /tmp/gpu_check.txt 2>&1; df -h /data > /tmp/disk_check.txt 2>&1; conda env list > /tmp/env_check.txt 2>&1; echo \"=== DIAGNOSTIC $(date) ===\" > diagnostics/takeover_recovery_check.txt; echo \"GPUs: $(grep -c 4090 /tmp/gpu_check.txt 2>/dev/null || echo 0)\" >> diagnostics/takeover_recovery_check.txt; echo \"ENV_OK: $(conda run -n STARNet python -c 'import torch; print(torch.cuda.is_available())' 2>/dev/null || echo FAIL)\" >> diagnostics/takeover_recovery_check.txt; if ls runs/v20d*/checkpoints/*.pt 2>/dev/null; then echo \"READY\" >> diagnostics/takeover_recovery_check.txt; else echo \"FAIL: no checkpoints found\" >> diagnostics/takeover_recovery_check.txt; fi"
+  },
+  "claimed_by": "worker",
+  "tick_id": "T_20260528_185535_TC_DIAG_RECOVERY_V23",
+  "claimed_at": "2026-05-28T18:55:35.700669+00:00"
+}

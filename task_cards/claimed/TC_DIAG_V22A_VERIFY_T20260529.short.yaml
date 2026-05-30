@@ -1,0 +1,36 @@
+{
+  "project_id": "EXP001_GRIDNet",
+  "task_id": "TC_DIAG_V22A_VERIFY_T20260529",
+  "action_type": "RUN_COMMAND",
+  "objective": "Diagnostic: Verify V22A results and update STATUS.yaml best section. The STATUS says target reached (V22A ARI=0.6093, human session) but the 'best' section still shows v20d_mmd0030=0.4652. Also check if V22A checkpoint/run artifacts exist and are accessible.",
+  "allowed_read_files": [
+    "STATUS.yaml",
+    "summaries/mentor_advice.current.yaml",
+    "summaries/result_registry.index.yaml"
+  ],
+  "allowed_write_files": [
+    "task_cards/claimed/TC_DIAG_V22A_VERIFY_T20260529.report.txt"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "test -f task_cards/claimed/TC_DIAG_V22A_VERIFY_T20260529.report.txt && grep -q 'V22A' task_cards/claimed/TC_DIAG_V22A_VERIFY_T20260529.report.txt"
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Read-only diagnostic + write report. No code changes, no training."
+  },
+  "training_allowed": false,
+  "instructions": "1. Read STATUS.yaml to understand current state. 2. Search for V22A artifacts: ls run_v22_single.py, check if any V22A checkpoints or log files exist (without reading logs/ deeply \u2014 just existence check). 3. Read mentor_advice.current.yaml for mentor #102 context. 4. Write a brief report to task_cards/claimed/TC_DIAG_V22A_VERIFY_T20260529.report.txt summarizing: (a) Does V22A checkpoint exist? (b) Is 0.6093 reproducible? (c) Should STATUS.yaml best section be updated? (d) What are recommended next steps?",
+  "status": "claimed",
+  "created_at": "2026-05-29T02:43:59.549720+00:00",
+  "claimed_by": "worker",
+  "tick_id": "T_20260529_025243_TC_DIAG_V22A_VERIFY_T20260529",
+  "claimed_at": "2026-05-29T02:52:43.841710+00:00"
+}

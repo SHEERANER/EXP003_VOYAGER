@@ -1,0 +1,54 @@
+# VOYAGER — Target Reached Summary
+# Auto-generated: 2026-05-29T14:19+08:00
+# Purpose: Document that QUALITY TARGET (0.8) has been reached and mark
+# the project for next-phase decision.
+
+target_achieved:
+  metric: full_pipeline_quality
+  target: 0.8
+  achieved: 0.846
+  method: ADV-016 Pathway Fix (keyword GO matching)
+  status: EXCEEDED (0.846 ≥ 0.8)
+
+current_phase: phase2_pipeline
+current_sub_phase: quality_iteration_adv016_pathway_fix
+recommended_next_phase: human_review / next_phase_decision
+
+# ── Artifacts produced ──
+artifacts:
+  - "full_pipeline_test.py — pipeline quality 0.826-0.846"
+  - "layer1_variant_gene.py — variant→gene with disease GO matching"
+  - "layer3_cellcomm.py — keyword-based GO matching (ADV-016)"
+  - "layer4_druggability.py — drug target identification"
+  - "layer5_narrative.py — narrative synthesis"
+  - "run_multi_benchmark.py — benchmark A/B/C testing"
+  - "batch_kg_build.sh — KG build script"
+
+# ── Known remaining issues ──
+known_gaps:
+  - Hallucination guard in disease_associated_genes() NOT implemented
+  - Benchmark C hallucination score = 1/5 (target: 4/5+)
+  - Mendelian gene family discrimination weak (deferred to P2)
+  - FIX_HALLUCINATION_GUARD task claimed but only diagnostic artifacts produced
+  - REFRESH_DRUGGABILITY task still claimed, data >48h stale
+
+# ── Decision points for human ──
+human_decisions_requested:
+  - question: "Target 0.8 reached (0.846). Proceed to paper/report?"
+    options:
+      - "yes → transition to paper phase, summarize findings"
+      - "raise_target → set new goal (0.85/0.90/0.95) and continue iteration"
+      - "fix_hallucination → complete FIX_HALLUCINATION_GUARD before closure"
+      - "new_benchmark → run additional benchmarks before deciding"
+      - "close_project → finalize and archive"
+  - question: "What to do with pending/claimed tasks?"
+    options:
+      - "stale_mark → mark non-essential tasks as stale"
+      - "complete_selected → complete specific tasks before transition"
+      - "discard_all → cancel all non-critical tasks"
+
+# ── Phase transition recommendations ──
+recommendations:
+  primary: "Enter next_phase_decision — human decides target vs paper vs closure"
+  alternative: "Complete hallucination guard fix, then re-evaluate target"
+  stale_tasks_action: "Old staled tasks marked: 0 stale, 18 claimed active"

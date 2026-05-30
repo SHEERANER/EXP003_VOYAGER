@@ -1,0 +1,41 @@
+# Fake Mentor Advice for acceptance testing
+# Generated for TaskCompiler acceptance test
+timestamp: "2026-05-28T14:00:00+08:00"
+status: active
+
+entries:
+  - id: 101
+    timestamp: "2026-05-28T13:45:00+08:00"
+    priority: URGENT
+    status: pending
+    trigger: "Worker no-action loop detected: 3 consecutive ticks with no artifact. Runtime/takeover_trigger.yaml active."
+    suggestion: |
+      ## TAKEOVER: Stuck Worker — Diagnose Layer 3 GO Matching
+
+      Worker has been in no-action state for 3 ticks. Likely stuck on
+      cellcomm GO matching logic. Check if layer3_cellcomm.py is operating
+      correctly with the keyword-based GO matching that was implemented.
+
+  - id: 102
+    timestamp: "2026-05-28T13:50:00+08:00"
+    priority: HIGH
+    status: pending
+    trigger: "Benchmark C (hallucination) shows 2/5 false positives in disease-gene association. disease_associated_genes() returns genes without SNP-KG confirmation."
+    suggestion: |
+      ## Fix Hallucination in Disease-Gene Association
+
+      Benchmark C shows 2 false positives. The disease_associated_genes()
+      function falls back to pure disease-keyword match when SNP is not
+      in KG database. Need to add a guard: if SNP not in KG, return
+      empty list + log warning, not a disease-keyword fallback.
+
+  - id: 103
+    timestamp: "2026-05-28T13:55:00+08:00"
+    priority: MEDIUM
+    status: pending
+    trigger: "Layer 4 druggability scores are stale (last update 2026-05-26). DrugBank/OpenTargets APIs may have new data."
+    suggestion: |
+      ## Refresh Druggability Data
+
+      Layer 4 scores are 48h old. Run the drug data refresh script
+      and regenerate druggability.json. Estimate: 5 min runtime.

@@ -1,0 +1,28 @@
+# Internal Agent Inventory
+# Generated: 2026-05-28T09:19:59.698792+00:00
+# Project: EXP003_VOYAGER
+
+generated_at: "2026-05-28T09:19:59.698792+00:00"
+project_root: "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER"
+project_id: "EXP003_VOYAGER"
+total_candidates: 5
+
+# ── Detected Agent Directories ──
+detected_agent_directories:
+  - path: "internal_agents"
+    type: "directory"
+    detection_method: "pattern_match:internal_agents"
+    file_count: 16
+
+# ── Worker Prompt Agent References ──
+worker_prompt_references:
+  - name: "delegate_task"
+    source: "cron_worker_prompt:VOYAGER Worker"
+    detection_method: "keyword_reference_in_prompt"
+
+# ── Inferred Internal Agents ──
+inferred_internal_agents:
+  - name: "delegate_task"
+    status: "detected"
+    source: "cron_worker_prompt:VOYAGER Worker"
+    context: "Referenced in VOYAGER Worker cron prompt"

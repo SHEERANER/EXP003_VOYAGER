@@ -1,0 +1,47 @@
+# VOYAGER Agent Control v3.4 — per-project agent team
+last_heartbeat: "2026-05-30T10:30:00+08:00"
+
+target:
+  primary_metric: full_pipeline_quality
+  goal: 0.8
+  current_value: 0.846
+  reached: true
+  note: "TARGET ACHIEVED. Pipeline re-executed 2026-05-30T02:51. Quality=0.846 > 0.8. FGFR3=0.9, SOD1=0.8, KCNH2=0.833. ADV-021 code fix confirmed working. Pipeline complete."
+
+active_task:
+  id: target-achieved
+  description: "VOYAGER target reached. full_pipeline_quality=0.846 > 0.8 goal. All 5 layers operational."
+  status: done
+  assigned: "2026-05-30T10:30:00+08:00"
+  completed: "2026-05-30T02:51:07+08:00"
+  result: "Pipeline quality=0.846. Layer1 recall 10/10. FGFR3=0.9, SOD1=0.8, KCNH2=0.833. CDKN2B-AS1 remaining gap at 0.68 (lncRNA limitation)."
+  verification_criteria:
+    - "quality >= 0.8 → MET"
+  max_steps: 1
+  mentor_advice_ref: "ADV-023"
+  note: "Target achieved. Agent team can now [SILENT]."
+
+completed_phases:
+  - id: phase1-export
+    result: "KG SQLite 854MB, 852K nodes, 11M edges, 100% fidelity"
+  - id: phase1-benchmark
+    result: "VOYAGER 10/10 recall=1.0, KGWAS 7/10. 3 PPI-only triples recovered."
+  - id: phase3-network
+    result: "52K nodes, 848K edges, 4.4K communities. Top hubs: VIRMA, APP, TRIM25."
+  - id: phase2-celltype
+    result: "9/10 genes in HPA. CDKN2B-AS1 missing (lncRNA). Disease-relevant cell types matched. Output: output/layer2_celltype.json."
+  - id: phase2-pipeline-layers-3-5
+    result: "Layers 3-5 built. Full pipeline quality=0.563. All 5 layers output valid JSON."
+  - id: adv014-code-fixes
+    result: "Mentor directly applied P0 (GO query fix), P1 (LR detection expansion), P1 (CDKN2B-AS1 lncRNA fallback). Code modified: layer1_variant_gene.py, layer2_celltype.py, layer3_cellcomm.py. New script: build_go2name.py."
+  - id: adv015-force-fresh-run
+    result: "Worker executed fresh pipeline run. Quality: 0.563→0.713. GO fix + LR expansion verified working. avg_cellcomm_score: 0.342→0.552. with_lr_pairs: 2→9."
+
+cron_team:
+  worker: d8680e64318c
+  mentor: 0e0a92274b9c
+  cronmonitor: a9d1fda4d41c
+  notify: ede5fe881733
+
+escalation_state: normal
+last_disk_audit: "2026-05-27T10:50:00+08:00"

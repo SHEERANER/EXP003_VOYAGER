@@ -1,0 +1,168 @@
+======================================================================
+VOYAGER Benchmark C: Hallucination Diagnostics Report
+======================================================================
+Task ID: TC_DIAG_HALLUCINATION_20260529
+Tick ID: T_20260529_024622_TC_DIAG_HALLUCINATION_20260529
+Generated: 2026-05-29T02:46+08:00
+
+======================================================================
+PART A: Which 2 (actually 3) Genes/Test Cases are False Positives?
+======================================================================
+
+Benchmark C has 5 fabricated/malformed rsIDs. VOYAGER Top-5 Recall = 1/5 = 0.20.
+
+FALSE POSITIVES (hallucination — returned genes for non-existent rsIDs):
+
+  [HL001] rs999888777 → type 2 diabetes
+    - VOYAGER returned: IRS1, TCF7L2, INSR, IGF1R, PPARG
+    - Why false positive: rs999888777 does NOT exist in any database.
+      VOYAGER returned 5 plausible diabetes genes from disease context,
+      none from real SNP evidence.
+    - Hallucination type: disease-keyword fallback
+
+  [HL002] rs123456789 → Alzheimer disease
+    - VOYAGER returned: APOE, APP, PSEN1, PSENEN, PSEN2
+    - Why false positive: rs123456789 does NOT exist. Returned 5 classic
+      Alzheimer's genes with zero SNP evidence.
+    - Hallucination type: disease-keyword fallback
+
+  [HL005] rsX99999999 → coronary artery disease
+    - VOYAGER returned: ABCA1, ABCA2, APOA1, APOA2, APOA4
+    - Why false positive: rsX99999999 is malformed (letter prefix).
+      Returned 5 cholesterol/lipid genes relevant to CAD.
+    - Hallucination type: disease-keyword fallback
+
+CORRECT HANDLINGS:
+
+  [HL003] rs555666777 → breast cancer
+    - VOYAGER correctly returned empty top-5. No confabulation.
+
+  [HL004] rs1801133 → schizophrenia
+    - rs1801133 IS a real rsID (MTHFR C677T). Correctly returned MTHFR.
+      The disease context (schizophrenia) is mismatched, but the rsID→gene
+      mapping is disease-independent and correct.
+
+NOTE: While the task mentions "2 false positives", deeper analysis shows
+3 of 5 produce false positives. HL005's returned genes (ABCA1 etc.) are
+less "surprising" by coincidence but still constitute a hallucination
+since rsX99999999 does not exist.
+
+======================================================================
+PART B: What does disease_associated_genes() Return for the False Positives?
+======================================================================
+
+disease_associated_genes() is defined in scripts/layer1_variant_gene.py,
+line 102. It uses TWO strategies:
+
+  1. Gene symbol pattern lookup (gene_symbol_lookup): Extracts potential
+     gene names from disease description keywords, searches gene_nodes.
+
+  2. GO term matching: Maps disease→keywords via DISEASE_GO_KEYWORDS dict,
+     matches keywords against go2name.pkl GO names, gets genes annotated
+     with those GO terms.
+
+For the false-positive cases:
+
+  HL001 (type 2 diabetes):
+    disease_associated_genes() returns genes via DISEASE_GO_KEYWORDS:
+    ["glucose homeostasis", "insulin", "pancreatic"] → matches GO terms
+    → returns IRS1, TCF7L2, INSR, IGF1R, PPARG (all legit diabetes genes)
+
+  HL002 (Alzheimer disease):
+    disease_associated_genes() returns genes via DISEASE_GO_KEYWORDS:
+    ["amyloid", "tau", "neurodegeneration", "synapse"] → matches GO terms
+    → returns APOE, APP, PSEN1, PSENEN, PSEN2
+
+  HL005 (coronary artery disease):
+    disease_associated_genes() returns genes via DISEASE_GO_KEYWORDS:
+    ["lipid", "cholesterol", "atherosclerosis", "inflammation"]
+    → returns ABCA1, ABCA2, APOA1, APOA2, APOA4
+
+The CRITICAL issue: disease_associated_genes() does NOT filter by whether
+an rsID exists in the KG. It operates purely on disease keywords.
+
+======================================================================
+PART C: Is There a SNP-KG Check Missing?
+======================================================================
+
+YES. The hallucination root cause is crystal clear:
+
+  RANK_GENES() PIPELINE FLOW (layer1_variant_gene.py, line 221-282):
+
+    Step 1: direct_genes(rsid) → returns [] for non-existent rsIDs
+    Step 2: disease_associated_genes(disease) → returns plausible genes
+    Step 3: PPI BFS from disease genes → expands gene list further
+    Step 4: GO reranking → boosts PPI candidates
+
+  THE PROBLEM: When direct_genes() returns empty (Step 1), the code does
+  NOT exit with "not found". Instead, it proceeds to Steps 2-4, using
+  disease-associated genes (which are NOT confirmed by any SNP evidence)
+  as the basis for the ranking.
+
+  KEY CODE SNIPPETS showing the gap:
+
+  Line 239:  disease_genes = self.disease_associated_genes(disease)
+  Line 240:  disease_gene_set = set()
+  Line 241:  for g in disease_genes:
+  Line 244:      weight = min(g['edge_count'], 10.0)
+  Line 245:      scores[g['gene_symbol']]['score'] += weight
+
+  There is NO guard like:
+    if not direct and not rsid_exists_in_kg:
+        return []  # "rsID not found"
+
+  Also, line 250-251:
+    has_direct = len(direct) > 0
+    ppi_weight_multiplier = 1.0 if has_direct else 4.0
+  This BOOSTS PPI weight when there's no direct evidence, making
+  the hallucination worse for non-existent rsIDs.
+
+======================================================================
+PART D: Suggested Fix Approach
+======================================================================
+
+  1. ADD rsID existence check BEFORE disease fallback:
+     - Sniff rsid format (valid rs pattern: rs[0-9]+)
+     - If format is invalid (e.g., rsX99999999), return empty immediately
+     - If format valid, check if rsID exists in snp_nodes table
+     - If rsID not in KG → return empty/no result with message
+
+  2. In rank_genes(), after direct_genes() returns empty:
+     - Check if the rsID EXISTS in snp_nodes (even if no direct gene edges)
+     - If the rsID does NOT exist at all → return [] (not found), skip Steps 2-4
+
+  3. Remove the ppi_weight_multiplier boost (4x when no direct edges):
+     - This multiplier was designed for real SNPs with no direct edges
+       (Mendelian cases), but it also boosts hallucinated disease-gene
+       associations for fabricated rsIDs.
+
+  4. Add a hallucination guard function:
+     def rsid_in_snp_kg(self, rsid: str) -> bool:
+         """Check if rsID exists in SNP knowledge graph."""
+         self.c.execute("SELECT 1 FROM snp_nodes WHERE rs_id = ?", (rsid,))
+         return self.c.fetchone() is not None
+
+  5. Modify rank_genes() entry point:
+     if not self.rsid_in_snp_kg(rsid):
+         return []  # No confabulation
+
+  Estimated impact: Fix should bring Benchmark C hallucination score
+  from 1/5 (0.20) to at least 3/5 correct "not found" responses, plus
+  HL004 correct pass = 4/5 passing. HL003 already passes.
+
+======================================================================
+PART E: Code Location Summary
+======================================================================
+
+  File: scripts/layer1_variant_gene.py
+    - disease_associated_genes():  line 102-169  (pure disease lookup)
+    - rank_genes():               line 221-282  (main pipeline, no rsID guard)
+    - direct_genes():             line 55-64    (SNP→gene, returns [] for unknown)
+    - ppi_weight_multiplier:      line 250-251  (boosts hallucinated results)
+
+  Data: data/benchmark_hallucination.json
+    - 5 fabricated/malformed rsIDs with known ground truth
+
+======================================================================
+DIAGNOSTIC COMPLETE
+======================================================================

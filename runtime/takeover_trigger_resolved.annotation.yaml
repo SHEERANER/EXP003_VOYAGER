@@ -1,0 +1,5 @@
+# Takeover trigger resolved annotation
+verdict: resolved
+resolved_at: 2026-05-29T14:49:25.437634+00:00
+reason: "no_action_state=0, 23 ticks since trigger with valid artifacts"
+copy_archived_to: /data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/runtime/resolved_triggers/takeover_trigger_resolved_20260529_224925.yaml

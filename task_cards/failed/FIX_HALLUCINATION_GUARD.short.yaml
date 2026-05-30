@@ -1,0 +1,42 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "task_id": "FIX_HALLUCINATION_GUARD",
+  "action_type": "MODIFY_FILE",
+  "objective": "Add SNP-KG confirmation guard to disease_associated_genes() in layer1_variant_gene.py. If parsed SNP is not found in KG database, return empty list and log warning instead of falling back to disease-keyword-only match (causes 2/5 false positives in Benchmark C).",
+  "allowed_read_files": [
+    "scripts/layer1_variant_gene.py",
+    "data/kg.db",
+    "data/gold_standard.json"
+  ],
+  "allowed_write_files": [
+    "scripts/layer1_variant_gene.py"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "python3 -c \"\nimport ast, sys\nsrc = open('scripts/layer1_variant_gene.py').read()\ntree = ast.parse(src)\nfuncs = {}\nfor node in ast.walk(tree):\n    if isinstance(node, ast.FunctionDef):\n        funcs[node.name] = node\nif 'disease_associated_genes' not in funcs:\n    print('FAIL: disease_associated_genes function not found')\n    sys.exit(1)\nfunc_src = ast.get_source_segment(src, funcs['disease_associated_genes'])\nhas_snp_guard = 'not in' in func_src or 'not found' in func_src.lower() or 'SNP_KG' in func_src or 'snp_kg' in func_src\nhas_empty_return = 'return []' in func_src or 'return list()' in func_src or 'return  []' in func_src\nhas_log_warning = 'warn' in func_src.lower() or 'logging' in func_src or 'print' in func_src\nif has_snp_guard and has_empty_return and has_log_warning:\n    print('OK: Hallucination guard present in disease_associated_genes()')\nelse:\n    print(f'ISSUES: snp_guard={has_snp_guard}, empty_return={has_empty_return}, log={has_log_warning}')\n    sys.exit(1)\n\""
+  },
+  "difficulty": {
+    "level": 2,
+    "note": "Targeted code edit in one function. Add guard clause before disease-keyword fallback."
+  },
+  "training_allowed": false,
+  "status": "failed",
+  "created_at": "2026-05-28T05:24:30+00:00",
+  "claimed_by": "worker",
+  "tick_id": "T_20260528_183546_FIX_HALLUCINATION_GUARD",
+  "claimed_at": "2026-05-28T18:35:46.046867+00:00",
+  "must_change_files": [
+    "scripts/layer1_variant_gene.py"
+  ],
+  "failed_reason": "stale_claim_no_report_after_30_min",
+  "resolved_by": "resolve_stale_claims.py",
+  "resolved_at": "2026-05-29T07:05:49.474498+00:00",
+  "previous_location": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/task_cards/claimed/FIX_HALLUCINATION_GUARD.short.yaml"
+}

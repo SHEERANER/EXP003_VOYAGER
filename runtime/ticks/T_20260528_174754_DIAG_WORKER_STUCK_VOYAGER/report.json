@@ -1,0 +1,22 @@
+{
+  "tick_id": "T_20260528_174754_DIAG_WORKER_STUCK_VOYAGER",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "status": "done",
+  "completed_at": "2026-05-28T17:51:47.070505+00:00",
+  "artifacts": [
+    {
+      "requested_path": "worker_workspace/current/diag_script.py",
+      "resolved_path": "worker_workspace/current/diag_script.py",
+      "resolved": true,
+      "mtime": "2026-05-28T17:51:25.970814+00:00",
+      "size": 3142,
+      "sha256": "cca0a4b6e993815a16097ee3f11582027196e996bc02682776eefb458dbe8632"
+    }
+  ],
+  "note": "",
+  "claim": {
+    "task_id": "DIAG_WORKER_STUCK_VOYAGER",
+    "agent": "worker",
+    "claimed_at": "2026-05-28T17:47:54.091261+00:00"
+  }
+}

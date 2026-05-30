@@ -1,0 +1,11 @@
+{
+  "tick_id": "T_20260528_194608_V22C_LAUNCH_GPU2",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "task_id": "V22C_LAUNCH_GPU2",
+  "agent": "worker",
+  "claimed_at": "2026-05-28T19:46:08.655702+00:00",
+  "task_summary": {
+    "action_type": "LAUNCH_RUN",
+    "objective": "Launch V22C on GPU2: single-layer GAT, w_mmd=0.05, w_supcon=0.0, w_expr=0.2, 200 epochs. Tests if expression reconstruction loss mitigates MMD-only collapse while gaining cross-slice alignment."
+  }
+}

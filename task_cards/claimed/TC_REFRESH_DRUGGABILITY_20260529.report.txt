@@ -1,0 +1,18 @@
+=== TC_REFRESH_DRUGGABILITY_20260529 Report ===
+Timestamp: 2026-05-29T03:11:52 UTC
+Action: RUN_COMMAND — Layer 4 Druggability Refresh
+
+Script executed: scripts/layer4_druggability.py
+Exit code: 0
+Output file: output/layer4_druggability.json
+
+Results:
+- Tier 1 (High druggability): 1
+- Tier 2 (Moderate druggability): 9
+- Tier 3 (Challenging/Novel target): 0
+- Avg druggability score: 0.48
+
+Note: This is the existing refresh script. It uses curated Tclin/Tchem gene lists
+(DrugBank/DGIdb/OpenTargets-derived) and GO/PPI-based druggability scoring.
+For truly live DrugBank/OpenTargets data, an API integration script would be needed.
+The current script successfully re-derived druggability from the KG and gold standard.

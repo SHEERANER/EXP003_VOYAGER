@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-05-28T00:50:00+08:00",
+  "active_task": {
+    "id": "adv015-force-fresh-run",
+    "status": "pending",
+    "assigned": "2026-05-28T00:10:00+08:00",
+    "pending_duration_minutes": 40,
+    "threshold_breach": false
+  },
+  "bg_processes": [],
+  "sync_actions": {
+    "STATUS_yaml_updated": true,
+    "reason": "STATUS.yaml listed ADV-014 verification as completed but agent_control.yaml has adv015-force-fresh-run pending; synced to agent_control"
+  },
+  "conclusion": "normal"
+}

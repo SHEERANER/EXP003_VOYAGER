@@ -1,0 +1,22 @@
+{
+  "tick_id": "T_20260529_025243_TC_DIAG_V22A_VERIFY_T20260529",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "status": "done",
+  "completed_at": "2026-05-29T02:54:01.357292+00:00",
+  "artifacts": [
+    {
+      "requested_path": "task_cards/claimed/TC_DIAG_V22A_VERIFY_T20260529.report.txt",
+      "resolved_path": "task_cards/claimed/TC_DIAG_V22A_VERIFY_T20260529.report.txt",
+      "resolved": true,
+      "mtime": "2026-05-29T02:53:56.097367+00:00",
+      "size": 2649,
+      "sha256": "4ce99550dcb24e6e889b02209306779801b00259364c49f6640de95135e06029"
+    }
+  ],
+  "note": "",
+  "claim": {
+    "task_id": "TC_DIAG_V22A_VERIFY_T20260529",
+    "agent": "worker",
+    "claimed_at": "2026-05-29T02:52:43.839971+00:00"
+  }
+}

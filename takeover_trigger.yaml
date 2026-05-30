@@ -1,0 +1,5 @@
+takeover_triggered: true
+reason: "Worker no-action loop: 3 consecutive ticks without artifact"
+timestamp: "2026-05-29 22:28:03"
+source: "recovery_monitor_check.py"
+report: "reports/recovery_monitor_20260529_222803.yaml"

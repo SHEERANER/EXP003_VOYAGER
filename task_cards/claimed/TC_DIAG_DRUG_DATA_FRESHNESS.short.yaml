@@ -1,0 +1,39 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "task_id": "TC_DIAG_DRUG_DATA_FRESHNESS",
+  "action_type": "RUN_COMMAND",
+  "objective": "Check Layer 4 druggability data freshness: per Mentor #103, scores are 48h stale. Run the drug data refresh script (if available) or check last-modified timestamps on data files. Report whether a refresh is needed and if the refresh script runs successfully.",
+  "allowed_read_files": [
+    "scripts/refresh_drug_data.py",
+    "SUMMARIES.md"
+  ],
+  "allowed_write_files": [
+    "proposals/taskcompiler/drug_refresh_diag.md"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "cd /data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER && python3 -c \"\nimport os, subprocess\n# Check if refresh script exists\nrefresh_script = 'scripts/refresh_drug_data.py'\nif os.path.exists(refresh_script):\n    result = subprocess.run(['python3', refresh_script], capture_output=True, text=True, timeout=300)\n    print(result.stdout[-3000:] if len(result.stdout) > 3000 else result.stdout)\n    if result.stderr:\n        print('STDERR:', result.stderr[-1000:])\nelse:\n    print('refresh_drug_data.py not found')\n    # List scripts for discovery\n    for f in sorted(os.listdir('scripts'))[:20]:\n        print(f'  scripts/{f}')\nprint('DIAG_COMPLETE')\n\" 2>&1\n"
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Diagnostic: check drug data freshness and attempt refresh if script exists. Write findings. May trigger actual data refresh as side effect."
+  },
+  "training_allowed": false,
+  "source_advice_ids": [
+    103
+  ],
+  "status": "claimed",
+  "created_at": "2026-05-29T07:01:00+00:00",
+  "_source_file": "TC_DIAG_DRUG_DATA_FRESHNESS.short.yaml",
+  "_source_path": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/task_cards/pending/TC_DIAG_DRUG_DATA_FRESHNESS.short.yaml",
+  "claimed_by": "worker",
+  "tick_id": "T_20260529_073155_TC_DIAG_DRUG_DATA_FRESHNESS",
+  "claimed_at": "2026-05-29T07:31:55.892006+00:00"
+}

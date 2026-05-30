@@ -1,0 +1,13 @@
+# Recovery Monitor Report
+# Generated: 2026-05-28T20:16:53Z
+# Issues found: 1
+
+status: CRITICAL
+critical_count: 1
+warning_count: 0
+
+issues:
+  - check: takeover_triggered
+    severity: CRITICAL
+    message: "Takeover triggered: "Worker no-action loop: 3 consecutive ticks without artifact""
+    file: "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/runtime/takeover_trigger.yaml"

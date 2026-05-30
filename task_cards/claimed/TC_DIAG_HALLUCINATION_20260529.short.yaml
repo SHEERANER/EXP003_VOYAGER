@@ -1,0 +1,36 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "task_id": "TC_DIAG_HALLUCINATION_20260529",
+  "action_type": "RUN_COMMAND",
+  "objective": "Diagnostic: Investigate Benchmark C hallucination issue. Mentor #102 reports 2/5 false positives from disease_associated_genes() returning genes without SNP-KG confirmation. Run the hallucination benchmark test to reproduce and document findings.",
+  "allowed_read_files": [
+    "STATUS.yaml",
+    "summaries/mentor_advice.current.yaml",
+    "summaries/project_brief.yaml"
+  ],
+  "allowed_write_files": [
+    "task_cards/claimed/TC_DIAG_HALLUCINATION_20260529.report.txt"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "test -f task_cards/claimed/TC_DIAG_HALLUCINATION_20260529.report.txt && grep -qi 'hallucination' task_cards/claimed/TC_DIAG_HALLUCINATION_20260529.report.txt"
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Read-only diagnostic. Run existing test, analyze output, write report."
+  },
+  "training_allowed": false,
+  "instructions": "1. Read project_brief.yaml and STATUS.yaml for context on benchmark C. 2. Search for any existing hallucination test script (e.g., scripts/*hallucination*, scripts/*benchmark*). 3. Run the benchmark/hallucination test if found. 4. Document in report: (a) Which 2 genes are false positives? (b) What does disease_associated_genes() return for them? (c) Is there a SNP-KG check missing? (d) Suggested fix approach.",
+  "status": "claimed",
+  "created_at": "2026-05-29T02:43:59.551084+00:00",
+  "claimed_by": "worker",
+  "tick_id": "T_20260529_024622_TC_DIAG_HALLUCINATION_20260529",
+  "claimed_at": "2026-05-29T02:46:22.255313+00:00"
+}

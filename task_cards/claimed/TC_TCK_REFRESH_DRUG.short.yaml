@@ -1,0 +1,38 @@
+{
+  "task_id": "TC_TCK_REFRESH_DRUG",
+  "project_id": "EXP003_VOYAGER",
+  "action_type": "RUN_COMMAND",
+  "objective": "Refresh Layer 4 druggability scores: re-run layer4_druggability.py to regenerate druggability scores from current KG state (last run 2026-05-26, now 48h stale)",
+  "allowed_read_files": [
+    "scripts/layer4_druggability.py",
+    "output/layer4_druggability.json",
+    "data/kg.db"
+  ],
+  "allowed_write_files": [
+    "output/layer4_druggability.json"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "python3 -c \"import json,os; f='output/layer4_druggability.json'; assert os.path.exists(f), 'output not found'; d=json.load(open(f)); assert 'stats' in d, 'missing stats'; print('PASS:', d['stats'])\""
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Run existing script, no code changes, no training"
+  },
+  "training_allowed": false,
+  "status": "claimed",
+  "created_at": "2026-05-29T18:26:00Z",
+  "command": "cd /data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER && python3 scripts/layer4_druggability.py",
+  "_source_file": "TC_TCK_REFRESH_DRUG.short.yaml",
+  "_source_path": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/task_cards/pending/TC_TCK_REFRESH_DRUG.short.yaml",
+  "claimed_by": "worker",
+  "tick_id": "T_20260529_185044_TC_TCK_REFRESH_DRUG",
+  "claimed_at": "2026-05-29T18:50:44.374365+00:00"
+}

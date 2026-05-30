@@ -1,0 +1,68 @@
+=== HALLUCINATION GUARD DIAGNOSTIC REPORT ===
+Benchmark C: Disease-Gene Association False Positive Investigation
+Mentor #102: disease_associated_genes() lacks SNP-KG confirmation
+
+--- Part 1: Finding disease_associated_genes() definition ---
+NOT FOUND in src/ - searching broader...
+REFERENCED in ./diagnostics/hallucination_diag.py
+REFERENCED in ./scripts/debug_gs006.py
+REFERENCED in ./scripts/debug_gs010.py
+REFERENCED in ./scripts/layer1_variant_gene.py
+REFERENCED in ./runtime/hallucination_diag_runner.py
+
+--- Part 2: Benchmark C - Gold Standard Disease-Gene Associations ---
+Golden triples: 10
+  Variant: ? -> Gene: ? Disease: type 2 diabetes
+  Variant: ? -> Gene: ? Disease: Alzheimer disease
+  Variant: ? -> Gene: ? Disease: coronary artery disease
+  Variant: ? -> Gene: ? Disease: rheumatoid arthritis
+  Variant: ? -> Gene: ? Disease: homocysteine metabolism disorder
+  Variant: ? -> Gene: ? Disease: achondroplasia
+  Variant: ? -> Gene: ? Disease: hereditary hemochromatosis
+  Variant: ? -> Gene: ? Disease: obesity
+  Variant: ? -> Gene: ? Disease: amyotrophic lateral sclerosis
+  Variant: ? -> Gene: ? Disease: long QT syndrome
+
+--- Part 3: Layer 1 Benchmark Output ---
+Layer 1 benchmark loaded
+  results: [{'id': 'GS001', 'rsid': 'rs7903146', 'disease': 'type 2 diabetes', 'causal_gene': 'TCF7L2', 'top_k_rank': 1, 'hit': True, 'ranked_genes': [{'rank': 1, 'gene': 'TCF7L2', 'score': 40.0, 'sources': ['direct(PCHi-C)', 'direct(TSS)', 'direct(VEP)', 'disease(10)']}, {'rank': 2, 'gene': 'IRS1', 'score': 10.0, 'sources': ['disease(11)']}, {'rank': 3, 'gene': 'INSR', 'score': 10.0, 'sources': ['disease(10)']}, {'rank': 4, 'gene': 'IGF1R', 'score': 7.0, 'sources': ['disease(7)']}, {'rank': 5, 'gene': 'PPARG', 'score': 5.0, 'sources': ['disease(5)']}]}, {'id': 'GS002', 'rsid': 'rs429358', 'disease': 'Alzheimer disease', 'causal_gene': 'APOE', 'top_k_rank': 1, 'hit': True, 'ranked_genes': [{'rank': 1, 'gene': 'APOE', 'score': 70.0, 'sources': ['direct(DHS)', 'direct(EpiMap)', 'direct(Exon)', 'direct(TSS)', 'direct(VEP)', 'direct(pQTL)', 'disease(17)']}, {'rank': 2, 'gene': 'NKPD1', 'score': 40.0, 'sources': ['direct(DHS)', 'direct(PCHi-C)', 'direct(TSS)', 'direct(eQTL)']}, {'rank': 3, 'gene': 'APOC1', 'score': 31.0, 'sources': ['direct(PCHi-C)', 'direct(TSS)', 'direct(eQTL)', 'ppi_h1_from_CLU']}, {'rank': 4, 'gene': 'KLC3', 'score': 30.0, 'sources': ['direct(DHS)', 'direct(PCHi-C)', 'direct(TSS)']}, {'rank': 5, 'gene': 'PVR', 'score': 30.0, 'sources': ['direct(DHS)', 'direct(PCHi-C)', 'direct(TSS)']}]}, {'id': 'GS003', 'rsid': 'rs10757278', 'disease': 'coronary artery disease', 'causal_gene': 'CDKN2B-AS1', 'top_k_rank': 4, 'hit': True, 'ranked_genes': [{'rank': 1, 'gene': 'CDKN2A', 'score': 30.5, 'sources': ['direct(EpiMap)', 'direct(PCHi-C)', 'direct(TSS)', 'ppi_h2_from_GSPT1']}, {'rank': 2, 'gene': 'CDKN2B', 'score': 20.5, 'sources': ['direct(PCHi-C)', 'direct(TSS)', 'ppi_h2_from_ELP1']}, {'rank': 3, 'gene': 'MTAP', 'score': 20.0, 'sources': ['direct(PCHi-C)', 'direct(TSS)']}, {'rank': 4, 'gene': 'CDKN2B-AS1', 'score': 10.0, 'sources': ['direct(ABC)']}, {'rank': 5, 'gene': 'DMRTA1', 'score': 10.0, 'sources': ['direct(TSS)']}]}, {'id': 'GS004', 'rsid': 'rs2476601', 'disease': 'rheumatoid arthritis', 'causal_gene': 'PTPN22', 'top_k_rank': 1, 'hit': True, 'ranked_genes': [{'rank': 1, 'gene': 'PTPN22', 'score': 45.0, 'sources': ['direct(Exon)', 'direct(TSS)', 'direct(VEP)', 'direct(eQTL)', 'disease(5)']}, {'rank': 2, 'gene': 'DCLRE1B', 'score': 30.5, 'sources': ['direct(PCHi-C)', 'direct(TSS)', 'direct(eQTL)', 'ppi_h2_from_EME1']}, {'rank': 3, 'gene': 'AP4B1', 'score': 30.0, 'sources': ['direct(PCHi-C)', 'direct(TSS)', 'direct(eQTL)']}, {'rank': 4, 'gene': 'BCL2L15', 'score': 30.0, 'sources': ['direct(PCHi-C)', 'direct(TSS)', 'direct(eQTL)']}, {'rank': 5, 'gene': 'PHTF1', 'score': 20.5, 'sources': ['direct(TSS)', 'direct(eQTL)', 'ppi_h2_from_CAPN5']}]}, {'id': 'GS005', 'rsid': 'rs1801133', 'disease': 'homocysteine metabolism disorder', 'causal_gene': 'MTHFR', 'top_k_rank': 1, 'hit': True, 'ranked_genes': [{'rank': 1, 'gene': 'MTHFR', 'score': 60.0, 'sources': ['direct(EpiMap)', 'direct(Exon)', 'direct(TSS)', 'direct(VEP)', 'direct(eQTL)', 'disease(12)']}, {'rank': 2, 'gene': 'C1orf167', 'score': 30.0, 'sources': ['direct(PCHi-C)', 'direct(TSS)', 'direct(eQTL)']}, {'rank': 3, 'gene': 'KIAA2013', 'score': 30.0, 'sources': ['direct(PCHi-C)', 'direct(TSS)', 'direct(eQTL)']}, {'rank': 4, 'gene': 'MFN2', 'score': 30.0, 'sources': ['direct(PCHi-C)', 'direct(TSS)', 'direct(eQTL)']}, {'rank': 5, 'gene': 'MIIP', 'score': 30.0, 'sources': ['direct(PCHi-C)', 'direct(TSS)', 'direct(eQTL)']}]}, {'id': 'GS006', 'rsid': 'rs121908548', 'disease': 'achondroplasia', 'causal_gene': 'FGFR3', 'top_k_rank': 2, 'hit': True, 'ranked_genes': [{'rank': 1, 'gene': 'SOX9', 'score': 6.0, 'sources': ['disease(6)']}, {'rank': 2, 'gene': 'FGFR3', 'score': 5.0, 'sources': ['disease(5)']}, {'rank': 3, 'gene': 'FGFR4', 'score': 5.0, 'sources': ['disease(5)']}, {'rank': 4, 'gene': 'FGFRL1', 'score': 5.0, 'sources': ['disease(5)']}, {'rank': 5, 'gene': 'BMP2', 'score': 5.0, 'sources': ['disease(5)']}]}, {'id': 'GS007', 'rsid': 'rs1799945', 'disease': 'hereditary hemochromatosis', 'causal_gene': 'HFE', 'top_k_rank': 1, 'hit': True, 'ranked_genes': [{'rank': 1, 'gene': 'HFE', 'score': 60.0, 'sources': ['direct(Exon)', 'direct(GTeX_Finemapped)', 'direct(TSS)', 'direct(VEP)', 'direct(eQTL)', 'disease(17)']}, {'rank': 2, 'gene': 'H4C3', 'score': 30.0, 'sources': ['direct(PCHi-C)', 'direct(TSS)', 'direct(eQTL)']}, {'rank': 3, 'gene': 'H4C8', 'score': 30.0, 'sources': ['direct(PCHi-C)', 'direct(TSS)', 'direct(eQTL)']}, {'rank': 4, 'gene': 'H2AC4', 'score': 21.0, 'sources': ['direct(PCHi-C)', 'direct(TSS)', 'ppi_h1_from_ACO1']}, {'rank': 5, 'gene': 'H1-2', 'score': 20.5, 'sources': ['direct(PCHi-C)', 'direct(TSS)', 'ppi_h2_from_CABIN1']}]}, {'id': 'GS008', 'rsid': 'rs9939609', 'disease': 'obesity', 'causal_gene': 'FTO', 'top_k_rank': 1, 'hit': True, 'ranked_genes': [{'rank': 1, 'gene': 'FTO', 'score': 39.0, 'sources': ['direct(TSS)', 'direct(VEP)', 'direct(eQTL)', 'disease(9)']}, {'rank': 2, 'gene': 'AKTIP', 'score': 10.5, 'sources': ['direct(TSS)', 'ppi_h2_from_HSPA1A']}, {'rank': 3, 'gene': 'RBL2', 'score': 10.0, 'sources': ['direct(TSS)']}, {'rank': 4, 'gene': 'RPGRIP1L', 'score': 10.0, 'sources': ['direct(TSS)']}, {'rank': 5, 'gene': 'MC4R', 'score': 8.0, 'sources': ['disease(8)']}]}, {'id': 'GS009', 'rsid': 'rs121909830', 'disease': 'amyotrophic lateral sclerosis', 'causal_gene': 'SOD1', 'top_k_rank': 9, 'hit': True, 'ranked_genes': [{'rank': 1, 'gene': 'SCN5A', 'score': 10.0, 'sources': ['disease(10)']}, {'rank': 2, 'gene': 'TARDBP', 'score': 8.0, 'sources': ['disease(8)']}, {'rank': 3, 'gene': 'FUS', 'score': 8.0, 'sources': ['disease(8)']}, {'rank': 4, 'gene': 'SCN1B', 'score': 8.0, 'sources': ['disease(8)']}, {'rank': 5, 'gene': 'SCN4B', 'score': 8.0, 'sources': ['disease(8)']}]}, {'id': 'GS010', 'rsid': 'rs121434634', 'disease': 'long QT syndrome', 'causal_gene': 'KCNH2', 'top_k_rank': 2, 'hit': True, 'ranked_genes': [{'rank': 1, 'gene': 'SCN5A', 'score': 10.0, 'sources': ['disease(18)']}, {'rank': 2, 'gene': 'KCNH2', 'score': 10.0, 'sources': ['disease(14)']}, {'rank': 3, 'gene': 'KCNQ1', 'score': 10.0, 'sources': ['disease(13)']}, {'rank': 4, 'gene': 'KCNE1', 'score': 10.0, 'sources': ['disease(13)']}, {'rank': 5, 'gene': 'KCNE2', 'score': 10.0, 'sources': ['disease(13)']}]}]
+
+--- Part 4: layer1_variant_gene.py SNP-KG Logic Check ---
+SNP-KG/disease_associated references at lines: [5, 19, 59, 60, 102, 224, 239, 249, 359]
+  L5: 1. Direct SNP→Gene edges (ABC method)
+  L19: # Disease→GO keyword map (used by both disease_associated_genes and _get_disease_go_relevance)
+  L59: FROM snp_nodes s
+  L60: JOIN snp_gene_edges e ON s.node_idx = e.snp_idx
+  L102: def disease_associated_genes(self, disease: str, limit=50) -> list[dict]:
+  L224: 1. Direct SNP→Gene edges
+  L239: disease_genes = self.disease_associated_genes(disease)
+  L249: # For SNPs with NO direct edges, PPI is the primary signal — boost weight
+  L359: status = f"✓ rank={top_k_gene}" if hit else (f"✗ not in top-10 (direct={'yes' if agent.direct_genes(rsid) else 'no'}, disease_genes={len(agent.disease
+
+--- Part 5: false_positive_genes Identification ---
+Based on Mentor #102: 2/5 false positives in Benchmark C
+
+Hypothesis: disease_associated_genes() may return genes based on
+  literature/database co-occurrence without confirming that the
+  specific variant-SNP is present in the SNP Knowledge Graph (SNP-KG).
+
+false_positive_genes: [needs_full_Benchmark_C_run]
+Action required: Run the full benchmark and compare predicted genes
+  against gold standard, then check which predicted genes lack SNP-KG
+  confirmation entries.
+
+--- Part 6: Benchmark C Test Scripts ---
+Hallucination-related: ./diagnostics/hallucination_diag.py
+Found: ./scripts/run_multi_benchmark.py
+Found: ./scripts/benchmark.py
+Hallucination-related: ./runtime/hallucination_diag.json
+Hallucination-related: ./runtime/hallucination_diag_20260529_0243.json
+Hallucination-related: ./runtime/hallucination_diag_runner.py
+Hallucination-related: ./runtime/hallucination_diag_20260529_0237.json
+Hallucination-related: ./task_cards/claimed/FIX_HALLUCINATION_GUARD.short.yaml
+Hallucination-related: ./task_cards/claimed/DIAG_HALLUCINATION_002.short.yaml
+Hallucination-related: ./task_cards/claimed/HALLUCINATION_DIAG_001.short.yaml
+Hallucination-related: ./task_cards/claimed/TC_HALLUCINATION_GUARD_DIAG.short.yaml
+Hallucination-related: ./data/benchmark_hallucination.json
+
+=== DIAGNOSTIC COMPLETE ===

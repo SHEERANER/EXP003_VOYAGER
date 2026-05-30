@@ -1,0 +1,24 @@
+# Protected Files Report
+# Generated: 2026-05-28T05:22:53Z
+# SOTA entries: 1
+# Protected patterns: 8
+# Proposals scanned: 6
+# Violations: 0
+
+generated: 2026-05-28T05:22:53Z
+project_root: "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER"
+violations_found: 0
+
+protected_patterns:
+  - "**/unknown/**"
+  - "*best*"
+  - "*unknown*"
+  - "STATUS.yaml"
+  - "agent_control.yaml"
+  - "model_best*"
+  - "summaries/**"
+  - "train_best*"
+
+
+# NOTE: This script does NOT move, delete, or archive any file.
+# It only reports. Manual review required.

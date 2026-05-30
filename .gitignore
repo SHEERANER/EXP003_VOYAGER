@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Environment
+.env
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large data files (exceed GitHub 100MB limit)
+data/
+*.pkl
+*.db
+*.h5ad
+*.h5
+*.npy
+*.npz
+*.tsv
+*.csv
+*.zip

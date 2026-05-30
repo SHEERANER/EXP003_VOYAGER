@@ -1,0 +1,11 @@
+{
+  "tick_id": "T_20260528_131712_DIAG_HALLUCINATION_002",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "task_id": "DIAG_HALLUCINATION_002",
+  "agent": "worker",
+  "claimed_at": "2026-05-28T13:17:12.586020+00:00",
+  "task_summary": {
+    "action_type": "RUN_COMMAND",
+    "objective": "Diagnose Benchmark C hallucination: run run_multi_benchmark.py to identify which 2 test cases produce false positives in disease-gene association."
+  }
+}

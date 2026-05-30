@@ -1,0 +1,39 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "task_id": "TC_DIAG_BENCHMARK_C_HALLUCINATION",
+  "action_type": "RUN_COMMAND",
+  "objective": "Run Benchmark C (hallucination) diagnostic: per Mentor #102, disease_associated_genes() returns 2/5 false positives. Execute the benchmark script and capture the detailed false positive cases with gene names and disease associations for analysis.",
+  "allowed_read_files": [
+    "scripts/benchmark_c_hallucination.py",
+    "SUMMARIES.md"
+  ],
+  "allowed_write_files": [
+    "proposals/taskcompiler/bench_c_diag.md"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "cd /data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER && python3 -c \"\nimport subprocess, os\n# Try to find and run benchmark C\nscripts = ['scripts/benchmark_c_hallucination.py', 'scripts/run_benchmark_c.py', 'scripts/full_pipeline_test.py']\nfound = None\nfor s in scripts:\n    if os.path.exists(s):\n        found = s\n        break\nif found:\n    result = subprocess.run(['python3', found], capture_output=True, text=True, timeout=120)\n    print(result.stdout[-2000:] if len(result.stdout) > 2000 else result.stdout)\n    if result.stderr:\n        print('STDERR:', result.stderr[-1000:])\nelse:\n    print('No benchmark C script found. Listing scripts/:')\n    for f in sorted(os.listdir('scripts'))[:20]:\n        print(f'  {f}')\nprint('DIAG_COMPLETE')\n\" 2>&1\n"
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Read-only diagnostic: find and run benchmark C script. Capture false positive details. Write summary to proposals/taskcompiler/."
+  },
+  "training_allowed": false,
+  "source_advice_ids": [
+    102
+  ],
+  "status": "claimed",
+  "created_at": "2026-05-29T07:01:00+00:00",
+  "_source_file": "TC_DIAG_BENCHMARK_C_HALLUCINATION.short.yaml",
+  "_source_path": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/task_cards/pending/TC_DIAG_BENCHMARK_C_HALLUCINATION.short.yaml",
+  "claimed_by": "worker",
+  "tick_id": "T_20260529_071651_TC_DIAG_BENCHMARK_C_HALLUCINATION",
+  "claimed_at": "2026-05-29T07:16:51.391430+00:00"
+}

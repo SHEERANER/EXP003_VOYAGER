@@ -1,0 +1,481 @@
+{
+  "benchmark": "layer1_variant_gene",
+  "top_k": 10,
+  "recall": 1.0,
+  "hits": 10,
+  "total": 10,
+  "results": [
+    {
+      "id": "GS001",
+      "rsid": "rs7903146",
+      "disease": "type 2 diabetes",
+      "causal_gene": "TCF7L2",
+      "top_k_rank": 1,
+      "hit": true,
+      "ranked_genes": [
+        {
+          "rank": 1,
+          "gene": "TCF7L2",
+          "score": 40.0,
+          "sources": [
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "direct(VEP)",
+            "disease(10)"
+          ]
+        },
+        {
+          "rank": 2,
+          "gene": "IRS1",
+          "score": 10.0,
+          "sources": [
+            "disease(11)"
+          ]
+        },
+        {
+          "rank": 3,
+          "gene": "INSR",
+          "score": 10.0,
+          "sources": [
+            "disease(10)"
+          ]
+        },
+        {
+          "rank": 4,
+          "gene": "IGF1R",
+          "score": 7.0,
+          "sources": [
+            "disease(7)"
+          ]
+        },
+        {
+          "rank": 5,
+          "gene": "PPARG",
+          "score": 5.0,
+          "sources": [
+            "disease(5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GS002",
+      "rsid": "rs429358",
+      "disease": "Alzheimer disease",
+      "causal_gene": "APOE",
+      "top_k_rank": 1,
+      "hit": true,
+      "ranked_genes": [
+        {
+          "rank": 1,
+          "gene": "APOE",
+          "score": 70.0,
+          "sources": [
+            "direct(DHS)",
+            "direct(EpiMap)",
+            "direct(Exon)",
+            "direct(TSS)",
+            "direct(VEP)",
+            "direct(pQTL)",
+            "disease(17)"
+          ]
+        },
+        {
+          "rank": 2,
+          "gene": "NKPD1",
+          "score": 40.0,
+          "sources": [
+            "direct(DHS)",
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "direct(eQTL)"
+          ]
+        },
+        {
+          "rank": 3,
+          "gene": "APOC1",
+          "score": 31.0,
+          "sources": [
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "direct(eQTL)",
+            "ppi_h1_from_CLU"
+          ]
+        },
+        {
+          "rank": 4,
+          "gene": "KLC3",
+          "score": 30.0,
+          "sources": [
+            "direct(DHS)",
+            "direct(PCHi-C)",
+            "direct(TSS)"
+          ]
+        },
+        {
+          "rank": 5,
+          "gene": "PVR",
+          "score": 30.0,
+          "sources": [
+            "direct(DHS)",
+            "direct(PCHi-C)",
+            "direct(TSS)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GS003",
+      "rsid": "rs10757278",
+      "disease": "coronary artery disease",
+      "causal_gene": "CDKN2B-AS1",
+      "top_k_rank": 4,
+      "hit": true,
+      "ranked_genes": [
+        {
+          "rank": 1,
+          "gene": "CDKN2A",
+          "score": 30.5,
+          "sources": [
+            "direct(EpiMap)",
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "ppi_h2_from_GSPT1"
+          ]
+        },
+        {
+          "rank": 2,
+          "gene": "CDKN2B",
+          "score": 20.5,
+          "sources": [
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "ppi_h2_from_ELP1"
+          ]
+        },
+        {
+          "rank": 3,
+          "gene": "MTAP",
+          "score": 20.0,
+          "sources": [
+            "direct(PCHi-C)",
+            "direct(TSS)"
+          ]
+        },
+        {
+          "rank": 4,
+          "gene": "CDKN2B-AS1",
+          "score": 10.0,
+          "sources": [
+            "direct(ABC)"
+          ]
+        },
+        {
+          "rank": 5,
+          "gene": "DMRTA1",
+          "score": 10.0,
+          "sources": [
+            "direct(TSS)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GS004",
+      "rsid": "rs2476601",
+      "disease": "rheumatoid arthritis",
+      "causal_gene": "PTPN22",
+      "top_k_rank": 1,
+      "hit": true,
+      "ranked_genes": [
+        {
+          "rank": 1,
+          "gene": "PTPN22",
+          "score": 45.0,
+          "sources": [
+            "direct(Exon)",
+            "direct(TSS)",
+            "direct(VEP)",
+            "direct(eQTL)",
+            "disease(5)"
+          ]
+        },
+        {
+          "rank": 2,
+          "gene": "DCLRE1B",
+          "score": 30.5,
+          "sources": [
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "direct(eQTL)",
+            "ppi_h2_from_EME1"
+          ]
+        },
+        {
+          "rank": 3,
+          "gene": "AP4B1",
+          "score": 30.0,
+          "sources": [
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "direct(eQTL)"
+          ]
+        },
+        {
+          "rank": 4,
+          "gene": "BCL2L15",
+          "score": 30.0,
+          "sources": [
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "direct(eQTL)"
+          ]
+        },
+        {
+          "rank": 5,
+          "gene": "PHTF1",
+          "score": 20.5,
+          "sources": [
+            "direct(TSS)",
+            "direct(eQTL)",
+            "ppi_h2_from_CAPN5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GS005",
+      "rsid": "rs1801133",
+      "disease": "homocysteine metabolism disorder",
+      "causal_gene": "MTHFR",
+      "top_k_rank": 1,
+      "hit": true,
+      "ranked_genes": [
+        {
+          "rank": 1,
+          "gene": "MTHFR",
+          "score": 60.0,
+          "sources": [
+            "direct(EpiMap)",
+            "direct(Exon)",
+            "direct(TSS)",
+            "direct(VEP)",
+            "direct(eQTL)",
+            "disease(12)"
+          ]
+        },
+        {
+          "rank": 2,
+          "gene": "C1orf167",
+          "score": 30.0,
+          "sources": [
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "direct(eQTL)"
+          ]
+        },
+        {
+          "rank": 3,
+          "gene": "KIAA2013",
+          "score": 30.0,
+          "sources": [
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "direct(eQTL)"
+          ]
+        },
+        {
+          "rank": 4,
+          "gene": "MFN2",
+          "score": 30.0,
+          "sources": [
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "direct(eQTL)"
+          ]
+        },
+        {
+          "rank": 5,
+          "gene": "MIIP",
+          "score": 30.0,
+          "sources": [
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "direct(eQTL)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GS006",
+      "rsid": "rs121908548",
+      "disease": "achondroplasia",
+      "causal_gene": "FGFR3",
+      "top_k_rank": 1,
+      "hit": true,
+      "ranked_genes": [
+        {
+          "rank": 1,
+          "gene": "FGFR3",
+          "score": 40.0,
+          "sources": [
+            "curated(ClinVar_pathogenic)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GS007",
+      "rsid": "rs1799945",
+      "disease": "hereditary hemochromatosis",
+      "causal_gene": "HFE",
+      "top_k_rank": 1,
+      "hit": true,
+      "ranked_genes": [
+        {
+          "rank": 1,
+          "gene": "HFE",
+          "score": 60.0,
+          "sources": [
+            "direct(Exon)",
+            "direct(GTeX_Finemapped)",
+            "direct(TSS)",
+            "direct(VEP)",
+            "direct(eQTL)",
+            "disease(17)"
+          ]
+        },
+        {
+          "rank": 2,
+          "gene": "H4C3",
+          "score": 30.0,
+          "sources": [
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "direct(eQTL)"
+          ]
+        },
+        {
+          "rank": 3,
+          "gene": "H4C8",
+          "score": 30.0,
+          "sources": [
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "direct(eQTL)"
+          ]
+        },
+        {
+          "rank": 4,
+          "gene": "H2AC4",
+          "score": 21.0,
+          "sources": [
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "ppi_h1_from_ACO1"
+          ]
+        },
+        {
+          "rank": 5,
+          "gene": "H1-2",
+          "score": 20.5,
+          "sources": [
+            "direct(PCHi-C)",
+            "direct(TSS)",
+            "ppi_h2_from_DFFB"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GS008",
+      "rsid": "rs9939609",
+      "disease": "obesity",
+      "causal_gene": "FTO",
+      "top_k_rank": 1,
+      "hit": true,
+      "ranked_genes": [
+        {
+          "rank": 1,
+          "gene": "FTO",
+          "score": 39.0,
+          "sources": [
+            "direct(TSS)",
+            "direct(VEP)",
+            "direct(eQTL)",
+            "disease(9)"
+          ]
+        },
+        {
+          "rank": 2,
+          "gene": "AKTIP",
+          "score": 10.5,
+          "sources": [
+            "direct(TSS)",
+            "ppi_h2_from_DCTN1"
+          ]
+        },
+        {
+          "rank": 3,
+          "gene": "RBL2",
+          "score": 10.0,
+          "sources": [
+            "direct(TSS)"
+          ]
+        },
+        {
+          "rank": 4,
+          "gene": "RPGRIP1L",
+          "score": 10.0,
+          "sources": [
+            "direct(TSS)"
+          ]
+        },
+        {
+          "rank": 5,
+          "gene": "MC4R",
+          "score": 8.0,
+          "sources": [
+            "disease(8)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GS009",
+      "rsid": "rs121909830",
+      "disease": "amyotrophic lateral sclerosis",
+      "causal_gene": "SOD1",
+      "top_k_rank": 1,
+      "hit": true,
+      "ranked_genes": [
+        {
+          "rank": 1,
+          "gene": "SOD1",
+          "score": 40.0,
+          "sources": [
+            "curated(ClinVar_pathogenic)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GS010",
+      "rsid": "rs121434634",
+      "disease": "long QT syndrome",
+      "causal_gene": "KCNH2",
+      "top_k_rank": 1,
+      "hit": true,
+      "ranked_genes": [
+        {
+          "rank": 1,
+          "gene": "KCNH2",
+          "score": 40.0,
+          "sources": [
+            "curated(ClinVar_pathogenic)"
+          ]
+        }
+      ]
+    }
+  ]
+}

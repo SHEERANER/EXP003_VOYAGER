@@ -1,0 +1,22 @@
+{
+  "tick_id": "T_20260529_030109_TC_REFRESH_DRUGGABILITY_20260529",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "status": "done",
+  "completed_at": "2026-05-29T03:01:45.770730+00:00",
+  "artifacts": [
+    {
+      "requested_path": "task_cards/claimed/TC_REFRESH_DRUGGABILITY_20260529.report.txt",
+      "resolved_path": "task_cards/claimed/TC_REFRESH_DRUGGABILITY_20260529.report.txt",
+      "resolved": true,
+      "mtime": "2026-05-29T03:01:42.028477+00:00",
+      "size": 1051,
+      "sha256": "968680f975d69f94f7c01a31eda9837a2c6fb9a38480d3b0cafad46ca6a7b617"
+    }
+  ],
+  "note": "",
+  "claim": {
+    "task_id": "TC_REFRESH_DRUGGABILITY_20260529",
+    "agent": "worker",
+    "claimed_at": "2026-05-29T03:01:09.817279+00:00"
+  }
+}

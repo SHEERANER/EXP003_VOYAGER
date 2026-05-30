@@ -1,0 +1,22 @@
+{
+  "tick_id": "T_20260528_185535_TC_DIAG_RECOVERY_V23",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "status": "done",
+  "completed_at": "2026-05-28T18:58:00.751860+00:00",
+  "artifacts": [
+    {
+      "requested_path": "/data/zhangshichen/jiuxing/research/experiments/EXP001_GRIDNet/diagnostics/takeover_recovery_check.txt",
+      "resolved_path": "../EXP001_GRIDNet/diagnostics/takeover_recovery_check.txt",
+      "resolved": true,
+      "mtime": "2026-05-28T18:57:46.220103+00:00",
+      "size": 718,
+      "sha256": "50639835a6a931cf5468c631cbf2acba20dd5fdc22c77c5a46fcbc0073f4c9a1"
+    }
+  ],
+  "note": "",
+  "claim": {
+    "task_id": "TC_DIAG_RECOVERY_V23",
+    "agent": "worker",
+    "claimed_at": "2026-05-28T18:55:35.698874+00:00"
+  }
+}

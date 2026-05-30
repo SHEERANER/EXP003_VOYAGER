@@ -1,0 +1,22 @@
+{
+  "tick_id": "T_20260528_192613_TC_HALLUCINATION_GUARD_DIAG",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "status": "done",
+  "completed_at": "2026-05-28T19:27:42.143983+00:00",
+  "artifacts": [
+    {
+      "requested_path": "diagnostics/hallucination_check_report.txt",
+      "resolved_path": "diagnostics/hallucination_check_report.txt",
+      "resolved": true,
+      "mtime": "2026-05-28T19:27:30.223433+00:00",
+      "size": 9632,
+      "sha256": "59d1d6f691173393add04a2ee2d6b679a69eec73cf01cd9cf8ba4d5b18829bd8"
+    }
+  ],
+  "note": "",
+  "claim": {
+    "task_id": "TC_HALLUCINATION_GUARD_DIAG",
+    "agent": "worker",
+    "claimed_at": "2026-05-28T19:26:13.586934+00:00"
+  }
+}

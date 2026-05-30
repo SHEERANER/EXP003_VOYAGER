@@ -1,0 +1,35 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "task_id": "TAKEOVER_DIAG_LAYER3_GO",
+  "action_type": "RUN_COMMAND",
+  "objective": "Diagnose Layer 3 GO keyword matching status. Check if layer3_cellcomm.py exists with keyword-based matching, verify GO-to-name mappings, and test GO hit counts per gene. Lightweight diagnostic to unblock stuck worker.",
+  "allowed_read_files": [
+    "scripts/layer3_cellcomm.py",
+    "data/go2name.pkl",
+    "data/kg.db"
+  ],
+  "allowed_write_files": [
+    "runtime/takeover_diag_layer3.log"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "python3 -c \"\nimport os, pickle, sqlite3\nissues=[]\nif not os.path.exists('scripts/layer3_cellcomm.py'):\n    issues.append('MISSING: scripts/layer3_cellcomm.py')\nif os.path.exists('data/go2name.pkl'):\n    try:\n        go2name=pickle.load(open('data/go2name.pkl','rb'))\n        if len(go2name)==0: issues.append('go2name.pkl is empty')\n    except: issues.append('go2name.pkl load failed')\nelse:\n    issues.append('MISSING: data/go2name.pkl')\nif os.path.exists('scripts/layer3_cellcomm.py'):\n    src=open('scripts/layer3_cellcomm.py').read()\n    if 'DISEASE_GO_KEYWORDS' not in src:\n        issues.append('DISEASE_GO_KEYWORDS not found in layer3_cellcomm.py')\n    if 'disease_relevant_go_by_keyword' not in src:\n        issues.append('disease_relevant_go_by_keyword func missing')\nif os.path.exists('data/kg.db'):\n    try:\n        db=sqlite3.connect('data/kg.db')\n        c=db.cursor()\n        c.execute('SELECT COUNT(*) FROM gene_go_edges')\n        cnt=c.fetchone()[0]\n        if cnt==0: issues.append('gene_go_edges empty in kg.db')\n    except: issues.append('kg.db query failed')\nelse:\n    issues.append('MISSING: data/kg.db')\nif issues:\n    for i in issues: print(f'ISSUE: {i}')\n    exit(1)\nelse:\n    print('DIAG_OK: Layer3 GO matching infrastructure intact')\n\""
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Read-only diagnostic. No code changes. Check file existence and structure."
+  },
+  "training_allowed": false,
+  "status": "claimed",
+  "created_at": "2026-05-28T05:24:30+00:00",
+  "claimed_by": "worker",
+  "tick_id": "T_20260528_184155_TAKEOVER_DIAG_LAYER3_GO",
+  "claimed_at": "2026-05-28T18:41:55.110516+00:00"
+}

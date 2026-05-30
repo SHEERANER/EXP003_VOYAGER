@@ -1,0 +1,33 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "task_id": "DIAG_TAKEOVER_UNBLOCK_V1",
+  "action_type": "RUN_COMMAND",
+  "objective": "DIAG takeover: check Worker state, list pending tasks, verify pipeline outputs, check if full_pipeline_test.py still passes quality 0.846. Determine if Worker is genuinely stuck or project is complete.",
+  "allowed_read_files": [
+    "STATUS.yaml",
+    "runtime/takeover_trigger.yaml",
+    "summaries/mentor_advice.current.yaml"
+  ],
+  "allowed_write_files": [],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**"
+  ],
+  "success_check": {
+    "command": "bash -c 'echo PENDING_COUNT && ls task_cards/pending/*.yaml 2>/dev/null | wc -l; echo TAKEOVER && cat runtime/takeover_trigger.yaml 2>/dev/null; echo STATUS_HEAD && head -20 STATUS.yaml 2>/dev/null; echo PIPELINE_TEST && timeout 60 python3 scripts/full_pipeline_test.py 2>&1 | tail -5; echo DIAG_DONE && exit 0'"
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Diagnostic commands only. No code changes or training."
+  },
+  "training_allowed": false,
+  "mentor_ref": "Mentor #101: takeover trigger active, worker no-action loop",
+  "status": "claimed",
+  "created_at": "2026-05-29T04:48:00+00:00",
+  "claimed_by": "worker",
+  "tick_id": "T_20260529_050107_DIAG_TAKEOVER_UNBLOCK_V1",
+  "claimed_at": "2026-05-29T05:01:07.138530+00:00"
+}

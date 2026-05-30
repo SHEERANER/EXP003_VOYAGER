@@ -1,0 +1,11 @@
+{
+  "tick_id": "T_20260528_184221_UNKNOWN",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "task_id": "UNKNOWN",
+  "agent": "worker",
+  "claimed_at": "2026-05-28T18:42:21.417244+00:00",
+  "task_summary": {
+    "action_type": "RUN_COMMAND",
+    "objective": "Takeover-trigger diagnostic: test Benchmark C hallucination resistance (#102). Instantiate Layer1VariantGeneAgent, test all 5 benchmark triples (including fabricated rsIDs), and identify exactly which rsIDs produce false-positive gene associations via disease_associated_genes() without SNP confirmation. Output to runtime/hallucination_diag_TIMESTAMP.json."
+  }
+}

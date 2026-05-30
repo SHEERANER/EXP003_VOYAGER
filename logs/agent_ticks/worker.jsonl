@@ -1,0 +1,15 @@
+{"tick_id": "T_20260528_131712_DIAG_HALLUCINATION_002", "task_id": "DIAG_HALLUCINATION_002", "status": "done", "completed_at": "2026-05-28T13:18:56.359252+00:00", "artifact_count": 1}
+{"tick_id": "T_20260528_160636_DIAG_TAKEOVER_001", "task_id": "DIAG_TAKEOVER_001", "status": "done", "completed_at": "2026-05-28T16:08:19.259670+00:00", "artifact_count": 1}
+{"tick_id": "T_20260528_174754_DIAG_WORKER_STUCK_VOYAGER", "task_id": "DIAG_WORKER_STUCK_VOYAGER", "status": "done", "completed_at": "2026-05-28T17:51:47.070505+00:00", "artifact_count": 1}
+{"tick_id": "T_20260528_183621_HALLUCINATION_DIAG_001", "task_id": "HALLUCINATION_DIAG_001", "status": "done", "completed_at": "2026-05-28T18:37:13.743186+00:00", "artifact_count": 1}
+{"tick_id": "T_20260528_184221_UNKNOWN", "task_id": "UNKNOWN", "status": "done", "completed_at": "2026-05-28T18:43:19.436229+00:00", "artifact_count": 1}
+{"tick_id": "T_20260528_185535_TC_DIAG_RECOVERY_V23", "task_id": "TC_DIAG_RECOVERY_V23", "status": "done", "completed_at": "2026-05-28T18:58:00.751860+00:00", "artifact_count": 1}
+{"tick_id": "T_20260528_192613_TC_HALLUCINATION_GUARD_DIAG", "task_id": "TC_HALLUCINATION_GUARD_DIAG", "status": "done", "completed_at": "2026-05-28T19:27:42.143983+00:00", "artifact_count": 1}
+{"tick_id": "T_20260529_024622_TC_DIAG_HALLUCINATION_20260529", "task_id": "TC_DIAG_HALLUCINATION_20260529", "status": "done", "completed_at": "2026-05-29T02:48:00.688849+00:00", "artifact_count": 1}
+{"tick_id": "T_20260529_025243_TC_DIAG_V22A_VERIFY_T20260529", "task_id": "TC_DIAG_V22A_VERIFY_T20260529", "status": "done", "completed_at": "2026-05-29T02:54:01.357292+00:00", "artifact_count": 1}
+{"tick_id": "T_20260529_030109_TC_REFRESH_DRUGGABILITY_20260529", "task_id": "TC_REFRESH_DRUGGABILITY_20260529", "status": "done", "completed_at": "2026-05-29T03:01:45.770730+00:00", "artifact_count": 1}
+{"tick_id": "T_20260529_031152_UNKNOWN", "task_id": "UNKNOWN", "status": "done", "completed_at": "2026-05-29T03:13:13.723494+00:00", "artifact_count": 1}
+{"tick_id": "T_20260529_045541_DIAG_HALLUCINATION_BENCHMARK_C", "task_id": "DIAG_HALLUCINATION_BENCHMARK_C", "status": "done", "completed_at": "2026-05-29T04:57:51.186514+00:00", "artifact_count": 1}
+{"tick_id": "T_20260529_050107_DIAG_TAKEOVER_UNBLOCK_V1", "task_id": "DIAG_TAKEOVER_UNBLOCK_V1", "status": "done", "completed_at": "2026-05-29T05:02:04.885976+00:00", "artifact_count": 1}
+{"tick_id": "T_20260529_071651_TC_DIAG_BENCHMARK_C_HALLUCINATION", "task_id": "TC_DIAG_BENCHMARK_C_HALLUCINATION", "status": "done", "completed_at": "2026-05-29T07:23:26.792080+00:00", "artifact_count": 1}
+{"tick_id": "T_20260529_185132_ADV022_URGENT_EXEC", "task_id": "ADV022_URGENT_EXEC", "status": "done", "completed_at": "2026-05-29T18:51:35.348772+00:00", "artifact_count": 1}

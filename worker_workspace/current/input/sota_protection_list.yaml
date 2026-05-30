@@ -1,0 +1,12 @@
+# SOTA Protection List
+# Generated: 2026-05-29T06:40:00Z
+# Protected patterns: 6
+# DO NOT archive, delete, or move these files without Mentor+Curator approval.
+
+protected_patterns:
+  - "archive/unknown*"
+  - "configs/unknown*"
+  - "model/unknown*"
+  - "runs/best/*"
+  - "runs/unknown/*"
+  - "scripts/unknown*"

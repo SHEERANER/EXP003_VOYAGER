@@ -1,0 +1,9 @@
+# project_brief.yaml — test stub for acceptance testing
+project_id: EXP003_VOYAGER
+title: "VOYAGER — Multi-Layer Knowledge Graph for Variant-to-Phenotype"
+architecture: "KG-based 5-layer pipeline"
+key_metrics:
+  benchmark_a_non_canonical: "5/5 recall"
+  benchmark_b_multi_gene: "pending"
+  benchmark_c_hallucination: "3/5 (2 false positives)"
+active_bottleneck: "GO matching keyword switch + hallucination guard"

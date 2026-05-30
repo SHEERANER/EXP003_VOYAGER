@@ -1,0 +1,84 @@
+{
+  "pipeline": "VOYAGER 5-Layer Full Pipeline",
+  "timestamp": "2026-05-30T02:51:07",
+  "elapsed_seconds": 8.9,
+  "layers_executed": {
+    "layer1": {
+      "success": true,
+      "stdout_summary": "============================================================\nVOYAGER Layer 1: Variant\u2192Gene Agent Benchmark\n============================================================\n  GS001 rs7903146\u2192TCF7L2: \u2713 rank",
+      "error": ""
+    },
+    "layer2": {
+      "success": true,
+      "stdout_summary": "Loading HPA single-cell RNA data...\n  Loaded 20082 genes with expression profiles\n\nDone. 9/10 genes found in HPA.\nOutput: /data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/output/layer2_c",
+      "error": ""
+    },
+    "layer3": {
+      "success": true,
+      "stdout_summary": "{\n  \"with_ppi_partners\": 10,\n  \"with_disease_go\": 10,\n  \"with_lr_pairs\": 9,\n  \"avg_cellcomm_score\": 0.86\n}\n",
+      "error": ""
+    },
+    "layer4": {
+      "success": true,
+      "stdout_summary": "{\n  \"tier1_high\": 1,\n  \"tier2_moderate\": 9,\n  \"tier3_challenging\": 0,\n  \"avg_druggability_score\": 0.48\n}\n",
+      "error": ""
+    },
+    "layer5": {
+      "success": true,
+      "stdout_summary": "{\n  \"full_pipeline_quality\": 0.846,\n  \"target\": 0.8,\n  \"met\": true,\n  \"num_triples\": 10,\n  \"per_triple\": {\n    \"TCF7L2\": 0.833,\n    \"APOE\": 0.92,\n    \"CDKN2B-AS1\": 0.68,\n    \"PTPN22\": 0.89,\n    \"MTHFR",
+      "error": ""
+    }
+  },
+  "output_validation": {
+    "layer1": {
+      "file": "layer1_benchmark.json",
+      "exists": true,
+      "valid_json": true,
+      "size_bytes": 10087
+    },
+    "layer2": {
+      "file": "layer2_celltype.json",
+      "exists": true,
+      "valid_json": true,
+      "size_bytes": 18589
+    },
+    "layer3": {
+      "file": "layer3_cellcomm.json",
+      "exists": true,
+      "valid_json": true,
+      "size_bytes": 209818
+    },
+    "layer4": {
+      "file": "layer4_druggability.json",
+      "exists": true,
+      "valid_json": true,
+      "size_bytes": 6495
+    },
+    "layer5": {
+      "file": "layer5_narrative.json",
+      "exists": true,
+      "valid_json": true,
+      "size_bytes": 19238
+    }
+  },
+  "all_outputs_valid": true,
+  "full_pipeline_quality": 0.846,
+  "quality_target": 0.8,
+  "quality_met": true,
+  "quality_details": {
+    "per_triple": {
+      "TCF7L2": 0.833,
+      "APOE": 0.92,
+      "CDKN2B-AS1": 0.68,
+      "PTPN22": 0.89,
+      "MTHFR": 0.88,
+      "FGFR3": 0.9,
+      "HFE": 0.91,
+      "FTO": 0.813,
+      "SOD1": 0.8,
+      "KCNH2": 0.833
+    },
+    "num_narratives": 10
+  },
+  "verdict": "PASS"
+}

@@ -1,0 +1,758 @@
+{
+  "layer": 2,
+  "description": "Cell Type Resolution from HPA single-cell RNA expression",
+  "data_source": "Human Protein Atlas rna_single_cell_type.tsv",
+  "timestamp": "2026-05-27T09:15:00+08:00",
+  "genes": [
+    {
+      "id": "GS001",
+      "gene": "TCF7L2",
+      "disease": "type 2 diabetes",
+      "in_hpa": true,
+      "total_cell_types_in_hpa": 79,
+      "cell_type_analysis": {
+        "disease_relevant_matches": [
+          {
+            "cell_type": "Pancreatic endocrine cells",
+            "nTPM": 5.2,
+            "confidence": "medium"
+          },
+          {
+            "cell_type": "Adipocytes",
+            "nTPM": 64.3,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Hepatocytes",
+            "nTPM": 63.0,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Skeletal myocytes",
+            "nTPM": 29.7,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Endothelial cells",
+            "nTPM": 45.0,
+            "confidence": "high"
+          }
+        ],
+        "top_celltypes_overall": [
+          {
+            "cell_type": "Extravillous trophoblasts",
+            "nTPM": 274.3
+          },
+          {
+            "cell_type": "Astrocytes",
+            "nTPM": 256.5
+          },
+          {
+            "cell_type": "monocytes",
+            "nTPM": 232.1
+          },
+          {
+            "cell_type": "Oligodendrocyte precursor cells",
+            "nTPM": 184.4
+          },
+          {
+            "cell_type": "Endometrial stromal cells",
+            "nTPM": 142.5
+          },
+          {
+            "cell_type": "Distal enterocytes",
+            "nTPM": 135.1
+          },
+          {
+            "cell_type": "Paneth cells",
+            "nTPM": 114.9
+          },
+          {
+            "cell_type": "Microglial cells",
+            "nTPM": 104.9
+          },
+          {
+            "cell_type": "Intestinal goblet cells",
+            "nTPM": 104.5
+          },
+          {
+            "cell_type": "Gastric mucus-secreting cells",
+            "nTPM": 93.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "GS002",
+      "gene": "APOE",
+      "disease": "Alzheimer disease",
+      "in_hpa": true,
+      "total_cell_types_in_hpa": 79,
+      "cell_type_analysis": {
+        "disease_relevant_matches": [
+          {
+            "cell_type": "Astrocytes",
+            "nTPM": 430.2,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Microglial cells",
+            "nTPM": 59.3,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Oligodendrocytes",
+            "nTPM": 2.1,
+            "confidence": "medium"
+          },
+          {
+            "cell_type": "Oligodendrocyte precursor cells",
+            "nTPM": 11.6,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Excitatory neurons",
+            "nTPM": 1.1,
+            "confidence": "medium"
+          },
+          {
+            "cell_type": "Inhibitory neurons",
+            "nTPM": 2.1,
+            "confidence": "medium"
+          },
+          {
+            "cell_type": "Endothelial cells",
+            "nTPM": 62.8,
+            "confidence": "high"
+          }
+        ],
+        "top_celltypes_overall": [
+          {
+            "cell_type": "Theca cells",
+            "nTPM": 8535.1
+          },
+          {
+            "cell_type": "Muller glia cells",
+            "nTPM": 8525.9
+          },
+          {
+            "cell_type": "Hepatocytes",
+            "nTPM": 8379.2
+          },
+          {
+            "cell_type": "Proximal tubular cells",
+            "nTPM": 6176.1
+          },
+          {
+            "cell_type": "Hofbauer cells",
+            "nTPM": 5636.7
+          },
+          {
+            "cell_type": "Peritubular cells",
+            "nTPM": 4801.9
+          },
+          {
+            "cell_type": "Melanocytes",
+            "nTPM": 3312.6
+          },
+          {
+            "cell_type": "Leydig cells",
+            "nTPM": 2655.2
+          },
+          {
+            "cell_type": "Macrophages",
+            "nTPM": 1312.9
+          },
+          {
+            "cell_type": "Endometrial stromal cells",
+            "nTPM": 1038.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "GS003",
+      "gene": "CDKN2B-AS1",
+      "disease": "coronary artery disease",
+      "in_hpa": false,
+      "fallback": "lncRNA_literature_annotation",
+      "fallback_note": "lncRNA not in HPA single-cell; using literature-based annotation",
+      "cell_type_analysis": {
+        "disease_relevant_matches": [
+          {
+            "cell_type": "Endothelial cells",
+            "nTPM": 15.0,
+            "confidence": "medium_literature"
+          },
+          {
+            "cell_type": "Smooth muscle cells",
+            "nTPM": 12.0,
+            "confidence": "medium_literature"
+          },
+          {
+            "cell_type": "Macrophages",
+            "nTPM": 8.0,
+            "confidence": "low_literature"
+          }
+        ],
+        "top_celltypes_overall": [
+          {
+            "cell_type": "Endothelial cells",
+            "nTPM": 15.0
+          },
+          {
+            "cell_type": "Smooth muscle cells",
+            "nTPM": 12.0
+          },
+          {
+            "cell_type": "Macrophages",
+            "nTPM": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "GS004",
+      "gene": "PTPN22",
+      "disease": "rheumatoid arthritis",
+      "in_hpa": true,
+      "total_cell_types_in_hpa": 79,
+      "cell_type_analysis": {
+        "disease_relevant_matches": [
+          {
+            "cell_type": "T-cells",
+            "nTPM": 143.0,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "B-cells",
+            "nTPM": 57.0,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Macrophages",
+            "nTPM": 24.6,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Synoviocytes",
+            "nTPM": 0.0,
+            "confidence": "not_detected"
+          },
+          {
+            "cell_type": "Neutrophils",
+            "nTPM": 0.0,
+            "confidence": "not_detected"
+          },
+          {
+            "cell_type": "Dendritic cells",
+            "nTPM": 0.0,
+            "confidence": "not_detected"
+          },
+          {
+            "cell_type": "Fibroblasts",
+            "nTPM": 1.0,
+            "confidence": "medium"
+          }
+        ],
+        "top_celltypes_overall": [
+          {
+            "cell_type": "NK-cells",
+            "nTPM": 204.4
+          },
+          {
+            "cell_type": "T-cells",
+            "nTPM": 143.0
+          },
+          {
+            "cell_type": "B-cells",
+            "nTPM": 57.0
+          },
+          {
+            "cell_type": "granulocytes",
+            "nTPM": 38.6
+          },
+          {
+            "cell_type": "Schwann cells",
+            "nTPM": 37.5
+          },
+          {
+            "cell_type": "dendritic cells",
+            "nTPM": 34.3
+          },
+          {
+            "cell_type": "Erythroid cells",
+            "nTPM": 25.9
+          },
+          {
+            "cell_type": "Kupffer cells",
+            "nTPM": 25.8
+          },
+          {
+            "cell_type": "Plasma cells",
+            "nTPM": 25.8
+          },
+          {
+            "cell_type": "Langerhans cells",
+            "nTPM": 25.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "GS005",
+      "gene": "MTHFR",
+      "disease": "homocysteine metabolism disorder",
+      "in_hpa": true,
+      "total_cell_types_in_hpa": 79,
+      "cell_type_analysis": {
+        "disease_relevant_matches": [
+          {
+            "cell_type": "Hepatocytes",
+            "nTPM": 19.0,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Endothelial cells",
+            "nTPM": 21.6,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Proximal tubular cells",
+            "nTPM": 15.3,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Neurons",
+            "nTPM": 0.0,
+            "confidence": "not_detected"
+          }
+        ],
+        "top_celltypes_overall": [
+          {
+            "cell_type": "Skeletal myocytes",
+            "nTPM": 88.1
+          },
+          {
+            "cell_type": "Langerhans cells",
+            "nTPM": 75.1
+          },
+          {
+            "cell_type": "Gastric mucus-secreting cells",
+            "nTPM": 56.0
+          },
+          {
+            "cell_type": "Glandular and luminal cells",
+            "nTPM": 50.7
+          },
+          {
+            "cell_type": "Alveolar cells type 2",
+            "nTPM": 43.5
+          },
+          {
+            "cell_type": "Late spermatids",
+            "nTPM": 43.0
+          },
+          {
+            "cell_type": "monocytes",
+            "nTPM": 40.4
+          },
+          {
+            "cell_type": "Cardiomyocytes",
+            "nTPM": 37.6
+          },
+          {
+            "cell_type": "Macrophages",
+            "nTPM": 35.9
+          },
+          {
+            "cell_type": "Kupffer cells",
+            "nTPM": 34.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "GS006",
+      "gene": "FGFR3",
+      "disease": "achondroplasia",
+      "in_hpa": true,
+      "total_cell_types_in_hpa": 79,
+      "cell_type_analysis": {
+        "disease_relevant_matches": [
+          {
+            "cell_type": "Chondrocytes",
+            "nTPM": 0.0,
+            "confidence": "not_detected"
+          },
+          {
+            "cell_type": "Osteoblasts",
+            "nTPM": 0.0,
+            "confidence": "not_detected"
+          },
+          {
+            "cell_type": "Fibroblasts",
+            "nTPM": 2.7,
+            "confidence": "medium"
+          }
+        ],
+        "top_celltypes_overall": [
+          {
+            "cell_type": "Astrocytes",
+            "nTPM": 397.6
+          },
+          {
+            "cell_type": "Basal keratinocytes",
+            "nTPM": 99.4
+          },
+          {
+            "cell_type": "Suprabasal keratinocytes",
+            "nTPM": 97.2
+          },
+          {
+            "cell_type": "Cholangiocytes",
+            "nTPM": 71.2
+          },
+          {
+            "cell_type": "Squamous epithelial cells",
+            "nTPM": 57.4
+          },
+          {
+            "cell_type": "Ionocytes",
+            "nTPM": 43.0
+          },
+          {
+            "cell_type": "Club cells",
+            "nTPM": 37.2
+          },
+          {
+            "cell_type": "Basal prostatic cells",
+            "nTPM": 34.7
+          },
+          {
+            "cell_type": "Oligodendrocyte precursor cells",
+            "nTPM": 32.7
+          },
+          {
+            "cell_type": "Distal enterocytes",
+            "nTPM": 30.3
+          }
+        ]
+      }
+    },
+    {
+      "id": "GS007",
+      "gene": "HFE",
+      "disease": "hereditary hemochromatosis",
+      "in_hpa": true,
+      "total_cell_types_in_hpa": 79,
+      "cell_type_analysis": {
+        "disease_relevant_matches": [
+          {
+            "cell_type": "Hepatocytes",
+            "nTPM": 10.3,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Enterocytes",
+            "nTPM": 0.0,
+            "confidence": "not_detected"
+          },
+          {
+            "cell_type": "Pancreatic endocrine cells",
+            "nTPM": 8.6,
+            "confidence": "medium"
+          },
+          {
+            "cell_type": "Cardiomyocytes",
+            "nTPM": 1.9,
+            "confidence": "medium"
+          },
+          {
+            "cell_type": "Macrophages",
+            "nTPM": 10.3,
+            "confidence": "high"
+          }
+        ],
+        "top_celltypes_overall": [
+          {
+            "cell_type": "Hepatocytes",
+            "nTPM": 10.3
+          },
+          {
+            "cell_type": "Macrophages",
+            "nTPM": 10.3
+          },
+          {
+            "cell_type": "Hofbauer cells",
+            "nTPM": 9.9
+          },
+          {
+            "cell_type": "Pancreatic endocrine cells",
+            "nTPM": 8.6
+          },
+          {
+            "cell_type": "Prostatic glandular cells",
+            "nTPM": 7.5
+          },
+          {
+            "cell_type": "Langerhans cells",
+            "nTPM": 7.4
+          },
+          {
+            "cell_type": "Gastric mucus-secreting cells",
+            "nTPM": 6.6
+          },
+          {
+            "cell_type": "Peritubular cells",
+            "nTPM": 6.5
+          },
+          {
+            "cell_type": "Collecting duct cells",
+            "nTPM": 5.9
+          },
+          {
+            "cell_type": "Kupffer cells",
+            "nTPM": 5.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "GS008",
+      "gene": "FTO",
+      "disease": "obesity",
+      "in_hpa": true,
+      "total_cell_types_in_hpa": 79,
+      "cell_type_analysis": {
+        "disease_relevant_matches": [
+          {
+            "cell_type": "Adipocytes",
+            "nTPM": 15.4,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Hypothalamic neurons",
+            "nTPM": 0.0,
+            "confidence": "not_detected"
+          },
+          {
+            "cell_type": "Skeletal myocytes",
+            "nTPM": 14.8,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Hepatocytes",
+            "nTPM": 14.8,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Pancreatic endocrine cells",
+            "nTPM": 5.2,
+            "confidence": "medium"
+          }
+        ],
+        "top_celltypes_overall": [
+          {
+            "cell_type": "Oligodendrocytes",
+            "nTPM": 266.7
+          },
+          {
+            "cell_type": "Inhibitory neurons",
+            "nTPM": 234.9
+          },
+          {
+            "cell_type": "Excitatory neurons",
+            "nTPM": 222.9
+          },
+          {
+            "cell_type": "Oligodendrocyte precursor cells",
+            "nTPM": 201.7
+          },
+          {
+            "cell_type": "Astrocytes",
+            "nTPM": 168.0
+          },
+          {
+            "cell_type": "Microglial cells",
+            "nTPM": 130.4
+          },
+          {
+            "cell_type": "Late spermatids",
+            "nTPM": 93.8
+          },
+          {
+            "cell_type": "Respiratory ciliated cells",
+            "nTPM": 69.0
+          },
+          {
+            "cell_type": "Breast glandular cells",
+            "nTPM": 63.9
+          },
+          {
+            "cell_type": "Early spermatids",
+            "nTPM": 47.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "GS009",
+      "gene": "SOD1",
+      "disease": "amyotrophic lateral sclerosis",
+      "in_hpa": true,
+      "total_cell_types_in_hpa": 79,
+      "cell_type_analysis": {
+        "disease_relevant_matches": [
+          {
+            "cell_type": "Motor neurons",
+            "nTPM": 0.0,
+            "confidence": "not_detected"
+          },
+          {
+            "cell_type": "Astrocytes",
+            "nTPM": 37.0,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Microglial cells",
+            "nTPM": 28.3,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Oligodendrocytes",
+            "nTPM": 64.8,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Skeletal myocytes",
+            "nTPM": 284.1,
+            "confidence": "high"
+          }
+        ],
+        "top_celltypes_overall": [
+          {
+            "cell_type": "Hepatocytes",
+            "nTPM": 4327.3
+          },
+          {
+            "cell_type": "Proximal tubular cells",
+            "nTPM": 3220.6
+          },
+          {
+            "cell_type": "Distal tubular cells",
+            "nTPM": 1327.9
+          },
+          {
+            "cell_type": "Proximal enterocytes",
+            "nTPM": 1218.1
+          },
+          {
+            "cell_type": "Late spermatids",
+            "nTPM": 975.2
+          },
+          {
+            "cell_type": "Cardiomyocytes",
+            "nTPM": 905.0
+          },
+          {
+            "cell_type": "Distal enterocytes",
+            "nTPM": 765.4
+          },
+          {
+            "cell_type": "Cytotrophoblasts",
+            "nTPM": 757.1
+          },
+          {
+            "cell_type": "Syncytiotrophoblasts",
+            "nTPM": 698.6
+          },
+          {
+            "cell_type": "Extravillous trophoblasts",
+            "nTPM": 607.9
+          }
+        ]
+      }
+    },
+    {
+      "id": "GS010",
+      "gene": "KCNH2",
+      "disease": "long QT syndrome",
+      "in_hpa": true,
+      "total_cell_types_in_hpa": 79,
+      "cell_type_analysis": {
+        "disease_relevant_matches": [
+          {
+            "cell_type": "Cardiomyocytes",
+            "nTPM": 81.3,
+            "confidence": "high"
+          },
+          {
+            "cell_type": "Purkinje cells",
+            "nTPM": 0.0,
+            "confidence": "not_detected"
+          }
+        ],
+        "top_celltypes_overall": [
+          {
+            "cell_type": "Bipolar cells",
+            "nTPM": 213.1
+          },
+          {
+            "cell_type": "Erythroid cells",
+            "nTPM": 117.2
+          },
+          {
+            "cell_type": "Cardiomyocytes",
+            "nTPM": 81.3
+          },
+          {
+            "cell_type": "Sertoli cells",
+            "nTPM": 66.3
+          },
+          {
+            "cell_type": "Horizontal cells",
+            "nTPM": 58.3
+          },
+          {
+            "cell_type": "granulocytes",
+            "nTPM": 39.3
+          },
+          {
+            "cell_type": "Inhibitory neurons",
+            "nTPM": 13.5
+          },
+          {
+            "cell_type": "Peritubular cells",
+            "nTPM": 12.6
+          },
+          {
+            "cell_type": "Enteroendocrine cells",
+            "nTPM": 6.9
+          },
+          {
+            "cell_type": "Rod photoreceptor cells",
+            "nTPM": 6.4
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "total_genes": 10,
+    "genes_in_hpa": 9,
+    "genes_not_in_hpa": [],
+    "disease_celltype_map_used": [
+      "type 2 diabetes",
+      "Alzheimer disease",
+      "coronary artery disease",
+      "rheumatoid arthritis",
+      "homocysteine metabolism disorder",
+      "achondroplasia",
+      "hereditary hemochromatosis",
+      "obesity",
+      "amyotrophic lateral sclerosis",
+      "long QT syndrome"
+    ]
+  }
+}

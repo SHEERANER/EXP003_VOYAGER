@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-05-28T18:47:44.206066+00:00",
+  "project_id": "EXP003_VOYAGER",
+  "summary": {
+    "has_project_brief": true,
+    "has_evolution_tree": true,
+    "has_result_registry": true,
+    "has_mentor_advice": true,
+    "active_advice_entries": 3,
+    "has_takeover_trigger": true
+  },
+  "cards_written": [
+    "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/task_cards/pending/TC_DIAG_RECOVERY_V23.short.yaml",
+    "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/task_cards/pending/TC_EMA_TUNE_KNN30_LAUNCH.short.yaml",
+    "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/task_cards/pending/TC_HALLUCINATION_GUARD_DIAG.short.yaml"
+  ]
+}

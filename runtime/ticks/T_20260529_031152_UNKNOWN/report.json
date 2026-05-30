@@ -1,0 +1,22 @@
+{
+  "tick_id": "T_20260529_031152_UNKNOWN",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "status": "done",
+  "completed_at": "2026-05-29T03:13:13.723494+00:00",
+  "artifacts": [
+    {
+      "requested_path": "task_cards/claimed/TC_REFRESH_DRUGGABILITY_20260529.report.txt",
+      "resolved_path": "task_cards/claimed/TC_REFRESH_DRUGGABILITY_20260529.report.txt",
+      "resolved": true,
+      "mtime": "2026-05-29T03:12:29.789222+00:00",
+      "size": 722,
+      "sha256": "e108fdf35a6c4047961b1dfa3c7b85a776d6208b8b8f2021a5b35f896fc14b71"
+    }
+  ],
+  "note": "",
+  "claim": {
+    "task_id": "UNKNOWN",
+    "agent": "worker",
+    "claimed_at": "2026-05-29T03:11:52.164080+00:00"
+  }
+}

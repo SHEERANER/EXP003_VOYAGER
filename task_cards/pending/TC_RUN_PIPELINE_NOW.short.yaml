@@ -1,0 +1,1 @@
+{"status": "superseded", "note": "ADV-020: Mentor directly updated worker_workspace/current/. Worker should read from workspace, not task_cards/pending/."}

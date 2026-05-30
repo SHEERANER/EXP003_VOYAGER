@@ -1,0 +1,36 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "task_id": "HALLUCINATION_DIAG_001",
+  "action_type": "RUN_COMMAND",
+  "objective": "Takeover diagnostic for Benchmark C hallucination (#102). Test 5 triples via Layer1VariantGeneAgent: check which fabricated rsIDs get false-positive gene hits from disease_associated_genes() without SNP confirmation. Output runtime/hallucination_diag_TIMESTAMP.json.",
+  "allowed_read_files": [
+    "data/benchmark_hallucination.json",
+    "output/multi_benchmark_results.json",
+    "scripts/benchmark.py"
+  ],
+  "allowed_write_files": [
+    "runtime/hallucination_diag_*.json"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "cd /data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER && python3 -c \"\nimport sys, os, json, sqlite3, datetime\nsys.path.insert(0, os.path.join(os.getcwd(), 'scripts'))\nBASE = os.getcwd()\nwith open('data/benchmark_hallucination.json') as f:\n    bench = json.load(f)\nfrom layer1_variant_gene import Layer1VariantGeneAgent\nagent = Layer1VariantGeneAgent(f'{BASE}/data/kg.db')\nresults = {'ts': str(datetime.datetime.now()), 'triples': []}\nfor t in bench['triples']:\n    rsid = t['rsid']\n    disease = t['disease']\n    direct = agent.direct_genes(rsid)\n    disease_genes = agent.disease_associated_genes(disease, limit=10)\n    hallucination_risk = 'NONE' if len(direct) == 0 else 'POSSIBLE (direct hit)'\n    if len(direct) == 0 and len(disease_genes) > 0:\n        hallucination_risk = f'DISEASE_ONLY: {len(disease_genes)} genes without SNP confirmation'\n    entry = {'id': t['id'], 'rsid': rsid, 'disease': disease, 'direct_gene_hits': len(direct), 'disease_associated_gene_count': len(disease_genes), 'disease_genes_top5': [g['gene_symbol'] for g in disease_genes[:5]], 'hallucination_risk': hallucination_risk}\n    results['triples'].append(entry)\n    print(f\\\"{t['id']}: rsid={rsid} direct={len(direct)} disease_genes={len(disease_genes)} risk={hallucination_risk}\\\")\nagent.close()\nfalse_positives = sum(1 for r in results['triples'] if r['hallucination_risk'] != 'NONE')\nresults['false_positive_count'] = false_positives\nprint(f'False positive count: {false_positives}/{len(results[\\\"triples\\\"])}')\noutfile = f'runtime/hallucination_diag_{datetime.datetime.now().strftime(\\\"%Y%m%d_%H%M\\\")}.json'\nwith open(outfile, 'w') as f:\n    json.dump(results, f, indent=2)\nprint(f'SUCCESS: diagnostic complete, written to {outfile}')\n\"",
+    "description": "Exit code 0 and output contains 'SUCCESS: diagnostic complete'. JSON shows false_positive_count."
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Simple diagnostic: instantiate existing Layer1 agent, test hallucination benchmark triples, report false positive count."
+  },
+  "training_allowed": false,
+  "status": "claimed",
+  "created_at": "2026-05-28T13:25:00+00:00",
+  "claimed_by": "worker",
+  "tick_id": "T_20260528_183621_HALLUCINATION_DIAG_001",
+  "claimed_at": "2026-05-28T18:36:21.678648+00:00"
+}

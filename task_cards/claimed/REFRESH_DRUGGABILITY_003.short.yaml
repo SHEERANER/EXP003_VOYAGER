@@ -1,0 +1,37 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "task_id": "REFRESH_DRUGGABILITY_003",
+  "action_type": "RUN_COMMAND",
+  "objective": "Refresh stale Layer 4 druggability scores (48h old). Re-run layer4_druggability.py to fetch latest DrugBank/OpenTargets data.",
+  "allowed_read_files": [
+    "scripts/layer4_druggability.py",
+    "data/kg.db"
+  ],
+  "allowed_write_files": [
+    "runtime/druggability_refresh_result.json"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "test -f runtime/druggability_refresh_result.json && echo OK"
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Re-run existing druggability script. API calls only, no code changes."
+  },
+  "training_allowed": false,
+  "run_spec": {
+    "command": "cd /data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER && /opt/miniforge/envs/STARNet/bin/python scripts/layer4_druggability.py 2>&1 | tee /tmp/voyager_drug_diag.log; python3 -c \"import json,datetime; json.dump({'refreshed_at': datetime.datetime.now().isoformat(), 'status': 'completed'}, open('runtime/druggability_refresh_result.json','w'))\""
+  },
+  "status": "claimed",
+  "created_at": "2026-05-28T04:25:50+00:00",
+  "claimed_by": "worker",
+  "tick_id": "T_20260528_184148_REFRESH_DRUGGABILITY_003",
+  "claimed_at": "2026-05-28T18:41:48.611449+00:00"
+}

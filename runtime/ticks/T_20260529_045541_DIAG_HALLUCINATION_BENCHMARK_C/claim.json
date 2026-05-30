@@ -1,0 +1,11 @@
+{
+  "tick_id": "T_20260529_045541_DIAG_HALLUCINATION_BENCHMARK_C",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "task_id": "DIAG_HALLUCINATION_BENCHMARK_C",
+  "agent": "worker",
+  "claimed_at": "2026-05-29T04:55:41.779972+00:00",
+  "task_summary": {
+    "action_type": "RUN_COMMAND",
+    "objective": "DIAG Benchmark C hallucination: run the hallucination benchmark to count false positives in disease-gene association. Report which 2 genes produce false positives and whether the disease_associated_genes() function needs a guard filter."
+  }
+}

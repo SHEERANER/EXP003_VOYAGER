@@ -1,0 +1,127 @@
+{
+  "benchmark": "voyager_vs_kgwas_layer1",
+  "top_k": 10,
+  "total_triples": 10,
+  "voyager": {
+    "recall": 1.0,
+    "hits": 10,
+    "mrr": 0.7361
+  },
+  "kgwas": {
+    "recall": 0.7,
+    "hits": 7,
+    "mrr": 0.625
+  },
+  "results": [
+    {
+      "id": "GS001",
+      "rsid": "rs7903146",
+      "disease": "type 2 diabetes",
+      "causal_gene": "TCF7L2",
+      "voyager_rank": 1,
+      "voyager_hit_top10": true,
+      "kgwas_rank": 1,
+      "kgwas_hit_top10": true,
+      "voyager_delta": 0
+    },
+    {
+      "id": "GS002",
+      "rsid": "rs429358",
+      "disease": "Alzheimer disease",
+      "causal_gene": "APOE",
+      "voyager_rank": 1,
+      "voyager_hit_top10": true,
+      "kgwas_rank": 1,
+      "kgwas_hit_top10": true,
+      "voyager_delta": 0
+    },
+    {
+      "id": "GS003",
+      "rsid": "rs10757278",
+      "disease": "coronary artery disease",
+      "causal_gene": "CDKN2B-AS1",
+      "voyager_rank": 4,
+      "voyager_hit_top10": true,
+      "kgwas_rank": 4,
+      "kgwas_hit_top10": true,
+      "voyager_delta": 0
+    },
+    {
+      "id": "GS004",
+      "rsid": "rs2476601",
+      "disease": "rheumatoid arthritis",
+      "causal_gene": "PTPN22",
+      "voyager_rank": 1,
+      "voyager_hit_top10": true,
+      "kgwas_rank": 1,
+      "kgwas_hit_top10": true,
+      "voyager_delta": 0
+    },
+    {
+      "id": "GS005",
+      "rsid": "rs1801133",
+      "disease": "homocysteine metabolism disorder",
+      "causal_gene": "MTHFR",
+      "voyager_rank": 1,
+      "voyager_hit_top10": true,
+      "kgwas_rank": 1,
+      "kgwas_hit_top10": true,
+      "voyager_delta": 0
+    },
+    {
+      "id": "GS006",
+      "rsid": "rs121908548",
+      "disease": "achondroplasia",
+      "causal_gene": "FGFR3",
+      "voyager_rank": 2,
+      "voyager_hit_top10": true,
+      "kgwas_rank": null,
+      "kgwas_hit_top10": false,
+      "voyager_delta": 997
+    },
+    {
+      "id": "GS007",
+      "rsid": "rs1799945",
+      "disease": "hereditary hemochromatosis",
+      "causal_gene": "HFE",
+      "voyager_rank": 1,
+      "voyager_hit_top10": true,
+      "kgwas_rank": 1,
+      "kgwas_hit_top10": true,
+      "voyager_delta": 0
+    },
+    {
+      "id": "GS008",
+      "rsid": "rs9939609",
+      "disease": "obesity",
+      "causal_gene": "FTO",
+      "voyager_rank": 1,
+      "voyager_hit_top10": true,
+      "kgwas_rank": 1,
+      "kgwas_hit_top10": true,
+      "voyager_delta": 0
+    },
+    {
+      "id": "GS009",
+      "rsid": "rs121909830",
+      "disease": "amyotrophic lateral sclerosis",
+      "causal_gene": "SOD1",
+      "voyager_rank": 9,
+      "voyager_hit_top10": true,
+      "kgwas_rank": null,
+      "kgwas_hit_top10": false,
+      "voyager_delta": 990
+    },
+    {
+      "id": "GS010",
+      "rsid": "rs121434634",
+      "disease": "long QT syndrome",
+      "causal_gene": "KCNH2",
+      "voyager_rank": 2,
+      "voyager_hit_top10": true,
+      "kgwas_rank": null,
+      "kgwas_hit_top10": false,
+      "voyager_delta": 997
+    }
+  ]
+}

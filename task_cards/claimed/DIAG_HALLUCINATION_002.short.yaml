@@ -1,0 +1,38 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "task_id": "DIAG_HALLUCINATION_002",
+  "action_type": "RUN_COMMAND",
+  "objective": "Diagnose Benchmark C hallucination: run run_multi_benchmark.py to identify which 2 test cases produce false positives in disease-gene association.",
+  "allowed_read_files": [
+    "scripts/run_multi_benchmark.py",
+    "scripts/layer1_variant_gene.py",
+    "data/gold_standard.json"
+  ],
+  "allowed_write_files": [
+    "runtime/hallucination_diag.json"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "test -f runtime/hallucination_diag.json && python3 -c \"import json; d=json.load(open('runtime/hallucination_diag.json')); assert 'benchmark_c' in d; print('OK')\""
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Run benchmark to reproduce and document hallucination issues. No code changes."
+  },
+  "training_allowed": false,
+  "run_spec": {
+    "command": "cd /data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER && /opt/miniforge/envs/STARNet/bin/python scripts/run_multi_benchmark.py 2>&1 | tee /tmp/voyager_bench_diag.log; python3 -c \"import json,re; text=open('/tmp/voyager_bench_diag.log').read(); bench_c={'benchmark_c': {'raw_output': text[text.find('Benchmark C'):text.find('Benchmark C')+2000] if 'Benchmark C' in text else 'NOT_FOUND'}}; json.dump(bench_c, open('runtime/hallucination_diag.json','w'))\""
+  },
+  "status": "claimed",
+  "created_at": "2026-05-28T04:25:50+00:00",
+  "claimed_by": "worker",
+  "tick_id": "T_20260528_131712_DIAG_HALLUCINATION_002",
+  "claimed_at": "2026-05-28T13:17:12.587717+00:00"
+}

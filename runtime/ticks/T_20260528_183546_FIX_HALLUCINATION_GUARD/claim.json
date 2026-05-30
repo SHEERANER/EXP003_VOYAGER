@@ -1,0 +1,11 @@
+{
+  "tick_id": "T_20260528_183546_FIX_HALLUCINATION_GUARD",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "task_id": "FIX_HALLUCINATION_GUARD",
+  "agent": "worker",
+  "claimed_at": "2026-05-28T18:35:46.045190+00:00",
+  "task_summary": {
+    "action_type": "MODIFY_FILE",
+    "objective": "Add SNP-KG confirmation guard to disease_associated_genes() in layer1_variant_gene.py. If parsed SNP is not found in KG database, return empty list and log warning instead of falling back to disease-keyword-only match (causes 2/5 false positives in Benchmark C)."
+  }
+}

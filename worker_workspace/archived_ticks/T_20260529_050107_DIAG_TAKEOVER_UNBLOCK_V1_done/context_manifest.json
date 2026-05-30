@@ -1,0 +1,27 @@
+{
+  "task_id": "UNKNOWN",
+  "materialized_at": "2026-05-29T05:01:07.223081+00:00",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "files": [
+    {
+      "relative": "STATUS.yaml",
+      "size": 2323
+    },
+    {
+      "relative": "runtime/takeover_trigger.yaml",
+      "size": 348
+    },
+    {
+      "relative": "summaries/mentor_advice.current.yaml",
+      "size": 965
+    }
+  ],
+  "task_card_size": 1391,
+  "total_bytes": 3636,
+  "training_allowed": false,
+  "budget": {
+    "max_visible_files": 8,
+    "max_visible_bytes": 120000,
+    "max_allowed_input_files": 3
+  }
+}

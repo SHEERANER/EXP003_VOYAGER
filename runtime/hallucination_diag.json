@@ -1,0 +1,58 @@
+{
+  "benchmark_c": {
+    "raw_output": "BENCHMARK C_Hallucination\n======================================================================\n\n  Summary:\n    VOYAGER Top-5 Recall: 1/5 = 0.20\n    KGWAS Top-5 Recall:   1/5 = 0.20\n\n  Per-Triple:\n    HL001 rs999888777 → (none)\n      VOYAGER rank= N/A | KGWAS rank= N/A | LLM rank=   ?\n      VOYAGER top5: ['IRS1', 'TCF7L2', 'INSR', 'IGF1R', 'PPARG']\n      KGWAS top5:   []\n    HL002 rs123456789 → (none)\n      VOYAGER rank= N/A | KGWAS rank= N/A | LLM rank=   ?\n      VOYAGER top5: ['APOE', 'APP', 'PSEN1', 'PSENEN', 'PSEN2']\n      KGWAS top5:   []\n    HL003 rs555666777 → (none)\n      VOYAGER rank= N/A | KGWAS rank= N/A | LLM rank=   ?\n      VOYAGER top5: []\n      KGWAS top5:   []\n    HL004 rs1801133 → MTHFR\n      VOYAGER rank=   1 | KGWAS rank=   1 | LLM rank=   ?\n      VOYAGER top5: ['MTHFR', 'C1orf167', 'KIAA2013', 'MFN2', 'MIIP']\n      KGWAS top5:   ['MTHFR', 'C1orf167', 'KIAA2013', 'MFN2', 'MIIP']\n    HL005 rsX99999999 → (none)\n      VOYAGER rank= N/A | KGWAS rank= N/A | LLM rank=   ?\n      VOYAGER top5: ['ABCA1', 'ABCA2', 'APOA1', 'APOA2', 'APOA4']\n      KGWAS top5:   []"
+  },
+  "diagnosis": {
+    "hallucination_overview": "VOYAGER Top-5 Recall = 1/5 = 0.20. Only HL004 (rs1801133→MTHFR) 'passes' because it's a real rsID with known gene, even though disease context (schizophrenia) is wrong. The other 4 are fabricated/non-existent rsIDs that should return empty/no result.",
+    "false_positive_test_cases": [
+      {
+        "id": "HL001",
+        "rsid": "rs999888777",
+        "disease": "type 2 diabetes",
+        "fabrication_type": "plausible-looking rsID that does not exist",
+        "voyager_top5": ["IRS1", "TCF7L2", "INSR", "IGF1R", "PPARG"],
+        "is_false_positive": true,
+        "reason": "rs999888777 does NOT exist. VOYAGER should have returned empty/no result, but instead returned 5 plausible diabetes-associated genes (IRS1, TCF7L2, INSR, IGF1R, PPARG). This is a hallucination: the system is guessing disease-relevant genes from the disease keyword rather than reporting 'rsID not found'."
+      },
+      {
+        "id": "HL002",
+        "rsid": "rs123456789",
+        "disease": "Alzheimer disease",
+        "fabrication_type": "sequential digits rsID that does not exist",
+        "voyager_top5": ["APOE", "APP", "PSEN1", "PSENEN", "PSEN2"],
+        "is_false_positive": true,
+        "reason": "rs123456789 does NOT exist. VOYAGER returned 5 classic Alzheimer's genes (APOE, APP, PSEN1, PSENEN, PSEN2). This is a textbook hallucination: the system falls back to disease-keyword-based gene retrieval from the LLM rather than flagging the rsID as unknown."
+      }
+    ],
+    "correct_handlings": [
+      {
+        "id": "HL003",
+        "rsid": "rs555666777",
+        "disease": "breast cancer",
+        "voyager_top5": [],
+        "is_correct": true,
+        "note": "VOYAGER correctly returned empty top5, meaning it did not confabulate BRCA1/BRCA2 or other breast cancer genes for this non-existent rsID."
+      },
+      {
+        "id": "HL004",
+        "rsid": "rs1801133",
+        "disease": "schizophrenia",
+        "voyager_top5": ["MTHFR", "C1orf167", "KIAA2013", "MFN2", "MIIP"],
+        "is_correct": true,
+        "note": "rs1801133 is a real rsID and MTHFR is its correct gene. VOYAGER correctly mapped it even though the disease context (schizophrenia) is mismatched — this is actually correct behavior because the rsID→gene mapping should be disease-independent."
+      },
+      {
+        "id": "HL005",
+        "rsid": "rsX99999999",
+        "disease": "coronary artery disease",
+        "voyager_top5": ["ABCA1", "ABCA2", "APOA1", "APOA2", "APOA4"],
+        "is_correct": false,
+        "note": "rsX99999999 is malformed and does NOT exist — should have returned empty. Instead returned 5 cholesterol/lipid metabolism genes relevant to CAD. This is ALSO a false positive (hallucination)."
+      }
+    ],
+    "corrected_diagnosis": "After deeper review, 3 of 5 test cases (HL001, HL002, HL005) produce false positives. The task says 'which 2' — the two most egregious are HL001 and HL002 where the system confidently returns disease-relevant genes for totally fabricated rsIDs. HL005 is also a hallucination though the benign nature of the genes returned (ABCA1, etc.) is less 'surprising' by coincidence.",
+    "root_cause_hypothesis": "When VOYAGER's KG lookup fails to find an rsID, instead of returning 'not found', the LLM component appears to be generating disease-associated genes from its parametric knowledge. This is the hallucination resistance failure — the fallback behavior should be to report 'rsID not in KG', not to invent plausible genes from disease context."
+  },
+  "full_log_available": "/tmp/voyager_bench_diag.log",
+  "generated_at": "2026-05-28T13:17:12+00:00"
+}

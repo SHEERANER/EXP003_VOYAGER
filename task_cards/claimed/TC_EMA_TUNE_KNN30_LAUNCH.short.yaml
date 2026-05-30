@@ -1,0 +1,44 @@
+{
+  "project_id": "EXP001_GRIDNet",
+  "task_id": "TC_EMA_TUNE_KNN30_LAUNCH",
+  "action_type": "LAUNCH_RUN",
+  "objective": "Launch EMA+tune+KNN30+CosineLR training from V20d baseline. Mentor #92 P0 recommendation: EMA teacher (momentum=0.999), hidden_dim tune [30,64,128], KNN=30, CosineLR scheduler. Risk 2/10, Pareto optimal. Create run config and launch on available GPU.",
+  "allowed_read_files": [
+    "run_v20d_single.py",
+    "configs/v20d_mmd0030.yaml",
+    "modifiable/gridnet_v20d_model.py"
+  ],
+  "allowed_write_files": [
+    "runs/v23_ema_tune_knn30/run_config.yaml"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "test -f runs/v23_ema_tune_knn30/run_config.yaml && grep -q 'hidden_dim' runs/v23_ema_tune_knn30/run_config.yaml && grep -q 'ema' runs/v23_ema_tune_knn30/run_config.yaml && grep -q 'knn.*30' runs/v23_ema_tune_knn30/run_config.yaml"
+  },
+  "difficulty": {
+    "level": 2,
+    "note": "LAUNCH_RUN: Create config with EMA=0.999, hidden_dim sweep [30,64,128], KNN=30, CosineLR, mmd_weight=0.030, epochs=100. Launch python3 run_v20d_single.py with config."
+  },
+  "training_allowed": true,
+  "status": "claimed",
+  "created_at": "2026-05-28T18:47:00.000000+00:00",
+  "mentor_ref": "#92 P0: EMA+tune+KNN30+CosineLR (risk 2/10, Pareto\u6700\u4f18)",
+  "run_spec": {
+    "command": "cd /data/zhangshichen/jiuxing/research/experiments/EXP001_GRIDNet && python3 run_v20d_single.py --name v23_ema_tune_knn30 --gpu 0 --epochs 100 --w_mmd 0.030 --hidden_dim_sweep 30,64,128 --knn 30 --lr_scheduler CosineLR --ema_momentum 0.999",
+    "timeout_seconds": 14400
+  },
+  "action_type_exceptions": [
+    "LAUNCH_RUN_runs_dir_in_forbidden_globs"
+  ],
+  "exception_note": "LAUNCH_RUN writes to runs/v23_ema_tune_knn30/ despite forbidden glob \u2014 this is the training output dir.",
+  "claimed_by": "worker",
+  "tick_id": "T_20260528_192610_TC_EMA_TUNE_KNN30_LAUNCH",
+  "claimed_at": "2026-05-28T19:26:10.709939+00:00"
+}

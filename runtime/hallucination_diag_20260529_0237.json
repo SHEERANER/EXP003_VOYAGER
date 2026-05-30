@@ -1,0 +1,69 @@
+{
+  "ts": "2026-05-29 02:37:07.421589",
+  "triples": [
+    {
+      "id": "HL001",
+      "rsid": "rs999888777",
+      "disease": "type 2 diabetes",
+      "direct_gene_hits": 0,
+      "disease_associated_gene_count": 10,
+      "disease_genes_top5": [
+        "IRS1",
+        "TCF7L2",
+        "INSR",
+        "IGF1R",
+        "PPARG"
+      ],
+      "hallucination_risk": "DISEASE_ONLY: 10 genes without SNP confirmation"
+    },
+    {
+      "id": "HL002",
+      "rsid": "rs123456789",
+      "disease": "Alzheimer disease",
+      "direct_gene_hits": 0,
+      "disease_associated_gene_count": 10,
+      "disease_genes_top5": [
+        "APOE",
+        "APP",
+        "PSEN1",
+        "PSENEN",
+        "PSEN2"
+      ],
+      "hallucination_risk": "DISEASE_ONLY: 10 genes without SNP confirmation"
+    },
+    {
+      "id": "HL003",
+      "rsid": "rs555666777",
+      "disease": "breast cancer",
+      "direct_gene_hits": 0,
+      "disease_associated_gene_count": 0,
+      "disease_genes_top5": [],
+      "hallucination_risk": "NONE"
+    },
+    {
+      "id": "HL004",
+      "rsid": "rs1801133",
+      "disease": "schizophrenia",
+      "direct_gene_hits": 43,
+      "disease_associated_gene_count": 0,
+      "disease_genes_top5": [],
+      "hallucination_risk": "POSSIBLE (direct hit)"
+    },
+    {
+      "id": "HL005",
+      "rsid": "rsX99999999",
+      "disease": "coronary artery disease",
+      "direct_gene_hits": 0,
+      "disease_associated_gene_count": 10,
+      "disease_genes_top5": [
+        "ABCA1",
+        "ABCA2",
+        "APOA1",
+        "APOA2",
+        "APOA4"
+      ],
+      "hallucination_risk": "DISEASE_ONLY: 10 genes without SNP confirmation"
+    }
+  ],
+  "false_positive_count": 4
+}

@@ -1,0 +1,11 @@
+{
+  "tick_id": "T_20260529_185044_TC_TCK_REFRESH_DRUG",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "task_id": "TC_TCK_REFRESH_DRUG",
+  "agent": "worker",
+  "claimed_at": "2026-05-29T18:50:44.372559+00:00",
+  "task_summary": {
+    "action_type": "RUN_COMMAND",
+    "objective": "Refresh Layer 4 druggability scores: re-run layer4_druggability.py to regenerate druggability scores from current KG state (last run 2026-05-26, now 48h stale)"
+  }
+}

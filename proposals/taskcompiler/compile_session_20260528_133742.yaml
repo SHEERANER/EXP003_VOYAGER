@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-05-28T13:37:42.914514+00:00",
+  "project_id": "EXP003_VOYAGER",
+  "summary": {
+    "has_project_brief": true,
+    "has_evolution_tree": true,
+    "has_result_registry": true,
+    "has_mentor_advice": true,
+    "active_advice_entries": 3,
+    "has_takeover_trigger": true
+  },
+  "cards_written": [
+    "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/task_cards/pending/HALLUCINATION_DIAG_001.short.yaml"
+  ]
+}

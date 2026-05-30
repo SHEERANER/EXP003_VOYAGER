@@ -1,0 +1,39 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "task_id": "TC_HALLUCINATION_GUARD_DIAG",
+  "action_type": "RUN_COMMAND",
+  "objective": "DIAGNOSTIC: Investigate Benchmark C hallucination issue (2/5 false positives). Mentor #102: disease_associated_genes() returns genes without SNP-KG confirmation. Run diagnostic to identify which genes produce false positives and check the SNP-KG confirmation logic in layer1.",
+  "allowed_read_files": [
+    "STATUS.yaml",
+    "summaries/mentor_advice.current.yaml",
+    "scripts/full_pipeline_test.py"
+  ],
+  "allowed_write_files": [
+    "diagnostics/hallucination_check_report.txt"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "test -f diagnostics/hallucination_check_report.txt && grep -q 'false_positive_genes' diagnostics/hallucination_check_report.txt"
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Diagnostic: run benchmark C specifically, identify which 2 genes cause false positives, check if disease_associated_genes() lacks SNP-KG confirmation step, write findings to report."
+  },
+  "training_allowed": false,
+  "status": "claimed",
+  "created_at": "2026-05-28T18:47:00.000000+00:00",
+  "mentor_ref": "#102 HIGH: Benchmark C hallucination - 2/5 false positives in disease-gene association",
+  "run_spec": {
+    "command": "cd /data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER && python3 -c \"\n# Quick diagnostic: find where disease_associated_genes() is defined and check SNP-KG confirmation\nimport ast, os\ngenes_without_snp_kg = []\nfor root, dirs, files in os.walk('src'):\n    for f in files:\n        if f.endswith('.py'):\n            path = os.path.join(root, f)\n            try:\n                tree = ast.parse(open(path).read())\n                for node in ast.walk(tree):\n                    if isinstance(node, ast.FunctionDef) and 'disease_associated_genes' in node.name:\n                        print(f'FOUND disease_associated_genes in {path}')\n                        for stmt in node.body:\n                            if isinstance(stmt, ast.If) and 'snp' in ast.dump(stmt).lower():\n                                print('  Has SNP-KG confirmation check')\n                            elif isinstance(stmt, ast.Return):\n                                print(f'  Returns without SNP-KG: {ast.unparse(stmt)[:100]}')\n            except: pass\nprint('DONE scanning for disease_associated_genes')\n\" > diagnostics/hallucination_check_report.txt 2>&1"
+  },
+  "claimed_by": "worker",
+  "tick_id": "T_20260528_192613_TC_HALLUCINATION_GUARD_DIAG",
+  "claimed_at": "2026-05-28T19:26:13.588758+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "tick_id": "T_20260528_192610_TC_EMA_TUNE_KNN30_LAUNCH",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "task_id": "TC_EMA_TUNE_KNN30_LAUNCH",
+  "agent": "worker",
+  "claimed_at": "2026-05-28T19:26:10.706912+00:00",
+  "task_summary": {
+    "action_type": "LAUNCH_RUN",
+    "objective": "Launch EMA+tune+KNN30+CosineLR training from V20d baseline. Mentor #92 P0 recommendation: EMA teacher (momentum=0.999), hidden_dim tune [30,64,128], KNN=30, CosineLR scheduler. Risk 2/10, Pareto optimal. Create run config and launch on available GPU."
+  }
+}

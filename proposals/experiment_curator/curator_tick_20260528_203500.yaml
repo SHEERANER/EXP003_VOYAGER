@@ -1,0 +1,77 @@
+# Experiment Curator Tick Report
+# Generated: 2026-05-28T20:35:00+08:00
+# Project: EXP003_VOYAGER
+
+project: EXP003_VOYAGER
+tick_timestamp: "2026-05-28T20:35:00+08:00"
+
+scripts_executed:
+  - update_result_index: "SUCCESS: 1 entry"
+  - update_evolution_current: "SUCCESS: SOTA=unknown, metric=None"
+  - postmortem_required: "No postmortems needed"
+  - extract_failure_lesson: "No new lessons to extract"
+
+result_registry:
+  total_entries: 1
+  completed: 1
+  sota: best
+  sota_metric_value: null
+  note: "Single entry 'best' with metric=None. This project uses pipeline quality metric (not ARI). Full pipeline quality: 0.826 (from STATUS.yaml)."
+
+evolution_tree:
+  sota_version: unknown
+  sota_metric: null
+  evidence: "STATUS.yaml best.unknown"
+  active_branch: "phase2_pipeline/quality_iteration_adv016_pathway_fix"
+  task_status: done
+  lineage_milestones: 0
+  blocked_directions: 0
+  failures_recorded: 0
+
+postmortems_needed: 0
+postmortems_created: 0
+postmortems_existing: 0
+lessons_extracted: 0
+lessons_total: 0
+
+project_status:
+  phase: phase2_pipeline
+  sub_phase: quality_iteration_adv016_pathway_fix
+  primary_metric: full_pipeline_quality
+  target: 0.8
+  current: 0.826
+  target_reached: true
+  active_task: "adv016-fix-pathway-relevance"
+  task_status: done
+  next_steps: none
+  known_gaps:
+    - "Layer 1 Mendelian gene family discrimination weak (deferred to P2)"
+    - "CDKN2B-AS1 lncRNA: fallback applied but pathway_relevance=0, communication=0"
+    - "SOD1: variant_gene_link=0 (PPI fallback), pathway=0"
+
+warnings:
+  - type: RESULT_REGISTRY_MISMATCH
+    severity: MEDIUM
+    detail: >
+      result_registry has only 1 entry ('best') with metric=None.
+      STATUS.yaml reports full_pipeline_quality=0.826 which exceeds
+      the target of 0.8. The result_registry does not track the pipeline
+      quality metric. Consider updating the registry to include this value.
+
+  - type: EVOLUTION_TREE_NO_KNOWN_SOTA
+    severity: LOW
+    detail: >
+      Evolution tree has SOTA=unknown with metric=None. This is because
+      the project uses a non-standard metric (pipeline quality vs ARI).
+      However, the project still lacks formal SOTA tracking in the
+      evolution tree format.
+
+  - type: NO_POSTMORTEMS_OR_LESSONS
+    severity: INFO
+    detail: >
+      Project has no postmortems and no lessons extracted. This is
+      acceptable since all tasks have been successful (quality 0.826 >= 0.8 target).
+      However, known_gaps should eventually be addressed in future iterations.
+
+blocked_directions: 0
+blocked_re_attempts: "NONE"

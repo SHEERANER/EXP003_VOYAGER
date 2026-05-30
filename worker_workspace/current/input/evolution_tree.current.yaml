@@ -1,0 +1,31 @@
+# Evolution Tree (current)
+# Generated: 2026-05-29T07:04:00+00:00
+# Project: EXP003_VOYAGER
+
+project_id: EXP003_VOYAGER
+
+current_sota:
+  version: unknown
+  metric: None
+  evidence: "STATUS.yaml best.unknown"
+
+sota_lineage:
+
+active_branch: "next_phase_decision/target_reached_transition"
+task_status: done
+
+recent_relevant_failures:
+  []
+
+blocked_directions:
+  []
+
+allowed_next_origins:
+  - sota_lineage
+  - controlled_ablation
+  - mentor_advice
+  - explicit_exploration_budget
+
+mentor_advice_ref: ""
+
+events: []

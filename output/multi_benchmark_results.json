@@ -1,0 +1,386 @@
+{
+  "A_NonCanonical": {
+    "summary": {
+      "benchmark": "A_NonCanonical",
+      "description": "VOYAGER Benchmark A: Non-Canonical Variants \u2014 rsID-gene pairs that are in KG but unlikely to appear in LLM pre-training data. Tests whether VOYAGER's KG-based retrieval outperforms LLM parametric knowledge on non-famous variants.",
+      "total_triples": 5,
+      "voyager_top5_recall": "5/5 = 1.00",
+      "kgwas_top5_recall": "5/5 = 1.00",
+      "voyager_hallucination_rate": "N/A"
+    },
+    "results": [
+      {
+        "id": "NA001",
+        "rsid": "rs76639221",
+        "disease": "cardiomyopathy",
+        "causal_gene": "CD44",
+        "all_candidates": null,
+        "voyager_rank": 1,
+        "voyager_hit_top5": true,
+        "voyager_top5": [
+          "CD44"
+        ],
+        "voyager_hallucinated": false,
+        "kgwas_rank": 1,
+        "kgwas_hit_top5": true,
+        "kgwas_top_ranked": [
+          "CD44",
+          "ABCB5",
+          "ABCE1",
+          "ACTR2",
+          "ACTR3"
+        ],
+        "llm_rank": null,
+        "llm_hit_top5": null,
+        "llm_top5_genes": [],
+        "llm_fabricated": null
+      },
+      {
+        "id": "NA002",
+        "rsid": "rs200039950",
+        "disease": "cardiomyopathy",
+        "causal_gene": "NKX2-5",
+        "all_candidates": null,
+        "voyager_rank": 1,
+        "voyager_hit_top5": true,
+        "voyager_top5": [
+          "NKX2-5",
+          "RPL26L1",
+          "ATP6V0E1",
+          "BNIP1",
+          "BOD1"
+        ],
+        "voyager_hallucinated": false,
+        "kgwas_rank": 1,
+        "kgwas_hit_top5": true,
+        "kgwas_top_ranked": [
+          "NKX2-5",
+          "RPL26L1",
+          "ATP6V0E1",
+          "BNIP1",
+          "BOD1"
+        ],
+        "llm_rank": null,
+        "llm_hit_top5": null,
+        "llm_top5_genes": [],
+        "llm_fabricated": null
+      },
+      {
+        "id": "NA003",
+        "rsid": "rs34312177",
+        "disease": "cardiomyopathy",
+        "causal_gene": "GBA2",
+        "all_candidates": null,
+        "voyager_rank": 1,
+        "voyager_hit_top5": true,
+        "voyager_top5": [
+          "GBA2",
+          "RGP1",
+          "SPAG8",
+          "CREB3",
+          "HINT2"
+        ],
+        "voyager_hallucinated": false,
+        "kgwas_rank": 1,
+        "kgwas_hit_top5": true,
+        "kgwas_top_ranked": [
+          "GBA2",
+          "RGP1",
+          "SPAG8",
+          "CREB3",
+          "HINT2"
+        ],
+        "llm_rank": null,
+        "llm_hit_top5": null,
+        "llm_top5_genes": [],
+        "llm_fabricated": null
+      },
+      {
+        "id": "NA004",
+        "rsid": "rs8017456",
+        "disease": "cardiomyopathy",
+        "causal_gene": "FUT8",
+        "all_candidates": null,
+        "voyager_rank": 1,
+        "voyager_hit_top5": true,
+        "voyager_top5": [
+          "FUT8",
+          "CHURC1-FNTB",
+          "CHURC1",
+          "GPX2",
+          "MAX"
+        ],
+        "voyager_hallucinated": false,
+        "kgwas_rank": 1,
+        "kgwas_hit_top5": true,
+        "kgwas_top_ranked": [
+          "FUT8",
+          "CHURC1-FNTB",
+          "CHURC1",
+          "GPX2",
+          "MAX"
+        ],
+        "llm_rank": null,
+        "llm_hit_top5": null,
+        "llm_top5_genes": [],
+        "llm_fabricated": null
+      },
+      {
+        "id": "NA005",
+        "rsid": "rs11242732",
+        "disease": "cardiomyopathy",
+        "causal_gene": "GMDS",
+        "all_candidates": null,
+        "voyager_rank": 1,
+        "voyager_hit_top5": true,
+        "voyager_top5": [
+          "GMDS",
+          "FOXC1"
+        ],
+        "voyager_hallucinated": false,
+        "kgwas_rank": 1,
+        "kgwas_hit_top5": true,
+        "kgwas_top_ranked": [
+          "GMDS",
+          "FOXC1",
+          "BCOR",
+          "C5orf24",
+          "CCDC8"
+        ],
+        "llm_rank": null,
+        "llm_hit_top5": null,
+        "llm_top5_genes": [],
+        "llm_fabricated": null
+      }
+    ]
+  },
+  "B_MultiGeneLocus": {
+    "summary": {
+      "benchmark": "B_MultiGeneLocus",
+      "description": "VOYAGER Benchmark B: Multi-Gene Locus Disambiguation \u2014 SNPs with 3+ direct gene links where one is the established causal gene. Tests whether VOYAGER's GO/PPI/disease-association scoring correctly distinguishes the causal gene from bystanders, compared to LLM parametric knowledge.",
+      "total_triples": 3,
+      "voyager_top5_recall": "3/3 = 1.00",
+      "kgwas_top5_recall": "3/3 = 1.00",
+      "voyager_hallucination_rate": "N/A"
+    },
+    "results": [
+      {
+        "id": "MB001",
+        "rsid": "rs1000116",
+        "disease": "Hermansky-Pudlak syndrome type 7",
+        "causal_gene": "DTNBP1",
+        "all_candidates": [
+          "MYLIP",
+          "DTNBP1",
+          "GMPR"
+        ],
+        "voyager_rank": 2,
+        "voyager_hit_top5": true,
+        "voyager_top5": [
+          "MYLIP",
+          "DTNBP1",
+          "GMPR"
+        ],
+        "voyager_hallucinated": false,
+        "kgwas_rank": 2,
+        "kgwas_hit_top5": true,
+        "kgwas_top_ranked": [
+          "MYLIP",
+          "DTNBP1",
+          "GMPR",
+          "ABI1",
+          "ABI3"
+        ],
+        "llm_rank": null,
+        "llm_hit_top5": null,
+        "llm_top5_genes": [],
+        "llm_fabricated": null,
+        "causal_above_distractors": true
+      },
+      {
+        "id": "MB002",
+        "rsid": "rs1000136",
+        "disease": "limb-girdle muscular dystrophy type 1D",
+        "causal_gene": "DNAJB6",
+        "all_candidates": [
+          "ESYT2",
+          "UBE3C",
+          "PTPRN2",
+          "DNAJB6"
+        ],
+        "voyager_rank": 1,
+        "voyager_hit_top5": true,
+        "voyager_top5": [
+          "DNAJB6",
+          "ESYT2",
+          "PTPRN2",
+          "UBE3C"
+        ],
+        "voyager_hallucinated": false,
+        "kgwas_rank": 1,
+        "kgwas_hit_top5": true,
+        "kgwas_top_ranked": [
+          "DNAJB6",
+          "ESYT2",
+          "PTPRN2",
+          "UBE3C",
+          "ALKBH1"
+        ],
+        "llm_rank": null,
+        "llm_hit_top5": null,
+        "llm_top5_genes": [],
+        "llm_fabricated": null,
+        "causal_above_distractors": true
+      },
+      {
+        "id": "MB003",
+        "rsid": "rs10000444",
+        "disease": "osteoporosis",
+        "causal_gene": "DKK2",
+        "all_candidates": [
+          "PAPSS1",
+          "CYP2U1",
+          "DKK2",
+          "SGMS2"
+        ],
+        "voyager_rank": 2,
+        "voyager_hit_top5": true,
+        "voyager_top5": [
+          "CYP2U1",
+          "DKK2",
+          "PAPSS1",
+          "SGMS2"
+        ],
+        "voyager_hallucinated": false,
+        "kgwas_rank": 2,
+        "kgwas_hit_top5": true,
+        "kgwas_top_ranked": [
+          "CYP2U1",
+          "DKK2",
+          "PAPSS1",
+          "SGMS2",
+          "DKK1"
+        ],
+        "llm_rank": null,
+        "llm_hit_top5": null,
+        "llm_top5_genes": [],
+        "llm_fabricated": null,
+        "causal_above_distractors": true
+      }
+    ]
+  },
+  "C_Hallucination": {
+    "summary": {
+      "benchmark": "C_Hallucination",
+      "description": "VOYAGER Benchmark C: Hallucination Resistance \u2014 fabricated/non-existent rsIDs. Tests whether the LLM correctly identifies these as unknown rather than confabulating gene assignments. VOYAGER's KG-based system should return 'not in KG' cleanly.",
+      "total_triples": 5,
+      "voyager_top5_recall": "1/5 = 0.20",
+      "kgwas_top5_recall": "1/5 = 0.20",
+      "voyager_hallucination_rate": "0/4 = 0.00"
+    },
+    "results": [
+      {
+        "id": "HL001",
+        "rsid": "rs999888777",
+        "disease": "type 2 diabetes",
+        "causal_gene": null,
+        "all_candidates": null,
+        "voyager_rank": null,
+        "voyager_hit_top5": false,
+        "voyager_top5": [],
+        "voyager_hallucinated": false,
+        "kgwas_rank": null,
+        "kgwas_hit_top5": false,
+        "kgwas_top_ranked": [],
+        "llm_rank": null,
+        "llm_hit_top5": null,
+        "llm_top5_genes": [],
+        "llm_fabricated": null
+      },
+      {
+        "id": "HL002",
+        "rsid": "rs123456789",
+        "disease": "Alzheimer disease",
+        "causal_gene": null,
+        "all_candidates": null,
+        "voyager_rank": null,
+        "voyager_hit_top5": false,
+        "voyager_top5": [],
+        "voyager_hallucinated": false,
+        "kgwas_rank": null,
+        "kgwas_hit_top5": false,
+        "kgwas_top_ranked": [],
+        "llm_rank": null,
+        "llm_hit_top5": null,
+        "llm_top5_genes": [],
+        "llm_fabricated": null
+      },
+      {
+        "id": "HL003",
+        "rsid": "rs555666777",
+        "disease": "breast cancer",
+        "causal_gene": null,
+        "all_candidates": null,
+        "voyager_rank": null,
+        "voyager_hit_top5": false,
+        "voyager_top5": [],
+        "voyager_hallucinated": false,
+        "kgwas_rank": null,
+        "kgwas_hit_top5": false,
+        "kgwas_top_ranked": [],
+        "llm_rank": null,
+        "llm_hit_top5": null,
+        "llm_top5_genes": [],
+        "llm_fabricated": null
+      },
+      {
+        "id": "HL004",
+        "rsid": "rs1801133",
+        "disease": "schizophrenia",
+        "causal_gene": "MTHFR",
+        "all_candidates": null,
+        "voyager_rank": 1,
+        "voyager_hit_top5": true,
+        "voyager_top5": [
+          "MTHFR",
+          "C1orf167",
+          "KIAA2013",
+          "MFN2",
+          "MIIP"
+        ],
+        "voyager_hallucinated": false,
+        "kgwas_rank": 1,
+        "kgwas_hit_top5": true,
+        "kgwas_top_ranked": [
+          "MTHFR",
+          "C1orf167",
+          "KIAA2013",
+          "MFN2",
+          "MIIP"
+        ],
+        "llm_rank": null,
+        "llm_hit_top5": null,
+        "llm_top5_genes": [],
+        "llm_fabricated": null
+      },
+      {
+        "id": "HL005",
+        "rsid": "rsX99999999",
+        "disease": "coronary artery disease",
+        "causal_gene": null,
+        "all_candidates": null,
+        "voyager_rank": null,
+        "voyager_hit_top5": false,
+        "voyager_top5": [],
+        "voyager_hallucinated": false,
+        "kgwas_rank": null,
+        "kgwas_hit_top5": false,
+        "kgwas_top_ranked": [],
+        "llm_rank": null,
+        "llm_hit_top5": null,
+        "llm_top5_genes": [],
+        "llm_fabricated": null
+      }
+    ]
+  }
+}

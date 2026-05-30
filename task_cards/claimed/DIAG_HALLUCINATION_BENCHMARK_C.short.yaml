@@ -1,0 +1,32 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "task_id": "DIAG_HALLUCINATION_BENCHMARK_C",
+  "action_type": "RUN_COMMAND",
+  "objective": "DIAG Benchmark C hallucination: run the hallucination benchmark to count false positives in disease-gene association. Report which 2 genes produce false positives and whether the disease_associated_genes() function needs a guard filter.",
+  "allowed_read_files": [
+    "scripts/full_pipeline_test.py",
+    "STATUS.yaml"
+  ],
+  "allowed_write_files": [],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**"
+  ],
+  "success_check": {
+    "command": "bash -c 'python3 -c \"import sys; sys.path.insert(0, \\\".\\\"); from scripts.full_pipeline_test import *; print(\\\"HALLUCINATION_BENCHMARK_RUN\\\")\" 2>&1 && echo DIAG_DONE && exit 0'"
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Run existing benchmark script, report results. No code changes."
+  },
+  "training_allowed": false,
+  "mentor_ref": "Mentor #102: Benchmark C 2/5 false positives in disease-gene association",
+  "status": "claimed",
+  "created_at": "2026-05-29T04:48:00+00:00",
+  "claimed_by": "worker",
+  "tick_id": "T_20260529_045541_DIAG_HALLUCINATION_BENCHMARK_C",
+  "claimed_at": "2026-05-29T04:55:41.781586+00:00"
+}

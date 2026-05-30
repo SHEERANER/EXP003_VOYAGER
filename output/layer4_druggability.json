@@ -1,0 +1,260 @@
+{
+  "layer": 4,
+  "name": "Druggability",
+  "num_triples": 10,
+  "stats": {
+    "tier1_high": 1,
+    "tier2_moderate": 9,
+    "tier3_challenging": 0,
+    "avg_druggability_score": 0.48
+  },
+  "results": [
+    {
+      "id": "GS001",
+      "gene": "TCF7L2",
+      "disease": "type 2 diabetes",
+      "druggability": {
+        "score": 0.5,
+        "tier": "Tier 2: Moderate druggability",
+        "reasons": [
+          "Tclin: clinically validated drug target",
+          "PPI-linked to Tclin targets: ['AR', 'AR']"
+        ],
+        "go_hits": {},
+        "tclin_neighbor_count": 2,
+        "tchem_neighbor_count": 0,
+        "go_hit_names": {}
+      }
+    },
+    {
+      "id": "GS002",
+      "gene": "APOE",
+      "disease": "Alzheimer disease",
+      "druggability": {
+        "score": 0.6,
+        "tier": "Tier 1: High druggability",
+        "reasons": [
+          "Tclin: clinically validated drug target",
+          "druggable GO categories: ['transporter', 'secreted']"
+        ],
+        "go_hits": {
+          "transporter": [
+            "GO:0005319"
+          ],
+          "secreted": [
+            "GO:0005102",
+            "GO:0005576",
+            "GO:0005615"
+          ]
+        },
+        "tclin_neighbor_count": 0,
+        "tchem_neighbor_count": 0,
+        "go_hit_names": {
+          "transporter": [
+            {
+              "go_id": "GO:0005319",
+              "name": "lipid carrier activity"
+            }
+          ],
+          "secreted": [
+            {
+              "go_id": "GO:0005102",
+              "name": "signaling receptor binding"
+            },
+            {
+              "go_id": "GO:0005576",
+              "name": "extracellular region"
+            },
+            {
+              "go_id": "GO:0005615",
+              "name": "obsolete extracellular space"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "GS003",
+      "gene": "CDKN2B-AS1",
+      "disease": "coronary artery disease",
+      "druggability": {
+        "score": 0.4,
+        "tier": "Tier 2: Moderate druggability",
+        "reasons": [
+          "Tclin: clinically validated drug target"
+        ],
+        "go_hits": {},
+        "tclin_neighbor_count": 0,
+        "tchem_neighbor_count": 0,
+        "go_hit_names": {}
+      }
+    },
+    {
+      "id": "GS004",
+      "gene": "PTPN22",
+      "disease": "rheumatoid arthritis",
+      "druggability": {
+        "score": 0.45,
+        "tier": "Tier 2: Moderate druggability",
+        "reasons": [
+          "Tclin: clinically validated drug target",
+          "PPI-linked to Tclin targets: ['EGFR']"
+        ],
+        "go_hits": {},
+        "tclin_neighbor_count": 1,
+        "tchem_neighbor_count": 0,
+        "go_hit_names": {}
+      }
+    },
+    {
+      "id": "GS005",
+      "gene": "MTHFR",
+      "disease": "homocysteine metabolism disorder",
+      "druggability": {
+        "score": 0.4,
+        "tier": "Tier 2: Moderate druggability",
+        "reasons": [
+          "Tclin: clinically validated drug target"
+        ],
+        "go_hits": {},
+        "tclin_neighbor_count": 0,
+        "tchem_neighbor_count": 0,
+        "go_hit_names": {}
+      }
+    },
+    {
+      "id": "GS006",
+      "gene": "FGFR3",
+      "disease": "achondroplasia",
+      "druggability": {
+        "score": 0.5,
+        "tier": "Tier 2: Moderate druggability",
+        "reasons": [
+          "Tclin: clinically validated drug target",
+          "druggable GO categories: ['enzyme']"
+        ],
+        "go_hits": {
+          "enzyme": [
+            "GO:0004713"
+          ]
+        },
+        "tclin_neighbor_count": 0,
+        "tchem_neighbor_count": 0,
+        "go_hit_names": {
+          "enzyme": [
+            {
+              "go_id": "GO:0004713",
+              "name": "protein tyrosine kinase activity"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "GS007",
+      "gene": "HFE",
+      "disease": "hereditary hemochromatosis",
+      "druggability": {
+        "score": 0.55,
+        "tier": "Tier 2: Moderate druggability",
+        "reasons": [
+          "Tclin: clinically validated drug target",
+          "druggable GO categories: ['secreted']",
+          "PPI-linked to Tclin targets: ['HFE']"
+        ],
+        "go_hits": {
+          "secreted": [
+            "GO:0005102",
+            "GO:0005615"
+          ]
+        },
+        "tclin_neighbor_count": 1,
+        "tchem_neighbor_count": 0,
+        "go_hit_names": {
+          "secreted": [
+            {
+              "go_id": "GO:0005102",
+              "name": "signaling receptor binding"
+            },
+            {
+              "go_id": "GO:0005615",
+              "name": "obsolete extracellular space"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "GS008",
+      "gene": "FTO",
+      "disease": "obesity",
+      "druggability": {
+        "score": 0.4,
+        "tier": "Tier 2: Moderate druggability",
+        "reasons": [
+          "Tclin: clinically validated drug target"
+        ],
+        "go_hits": {},
+        "tclin_neighbor_count": 0,
+        "tchem_neighbor_count": 0,
+        "go_hit_names": {}
+      }
+    },
+    {
+      "id": "GS009",
+      "gene": "SOD1",
+      "disease": "amyotrophic lateral sclerosis",
+      "druggability": {
+        "score": 0.5,
+        "tier": "Tier 2: Moderate druggability",
+        "reasons": [
+          "Tclin: clinically validated drug target",
+          "druggable GO categories: ['secreted']"
+        ],
+        "go_hits": {
+          "secreted": [
+            "GO:0005615"
+          ]
+        },
+        "tclin_neighbor_count": 0,
+        "tchem_neighbor_count": 0,
+        "go_hit_names": {
+          "secreted": [
+            {
+              "go_id": "GO:0005615",
+              "name": "obsolete extracellular space"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "GS010",
+      "gene": "KCNH2",
+      "disease": "long QT syndrome",
+      "druggability": {
+        "score": 0.5,
+        "tier": "Tier 2: Moderate druggability",
+        "reasons": [
+          "Tclin: clinically validated drug target",
+          "druggable GO categories: ['channel']"
+        ],
+        "go_hits": {
+          "channel": [
+            "GO:0005249"
+          ]
+        },
+        "tclin_neighbor_count": 0,
+        "tchem_neighbor_count": 0,
+        "go_hit_names": {
+          "channel": [
+            {
+              "go_id": "GO:0005249",
+              "name": "voltage-gated potassium channel activity"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

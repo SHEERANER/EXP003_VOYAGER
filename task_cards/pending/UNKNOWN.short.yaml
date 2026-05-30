@@ -1,0 +1,32 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "action_type": "RUN_SMOKE_TEST",
+  "objective": "Run Benchmark C (hallucination resistance) smoke test to quantify 2/5 false positive rate in disease-gene association via run_multi_benchmark.py",
+  "allowed_read_files": [
+    "scripts/run_multi_benchmark.py",
+    "data/kg.db",
+    "data/gold_standard.json"
+  ],
+  "allowed_write_files": [
+    "output/benchmark_c_results.json"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "python3 -c \"import json,os; f='output/benchmark_c_results.json'; assert os.path.exists(f), 'output not found'; d=json.load(open(f)); print('Benchmark results:', json.dumps(d, indent=2)[:2000]); print('SMOKE_PASS')\""
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Run existing benchmark script, collect results, no code changes"
+  },
+  "training_allowed": false,
+  "status": "pending",
+  "created_at": "2026-05-29T18:24:36Z",
+  "command": "cd /data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER && python3 scripts/run_multi_benchmark.py 2>&1"
+}

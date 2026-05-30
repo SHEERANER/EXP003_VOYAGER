@@ -1,0 +1,11 @@
+{
+  "tick_id": "T_20260529_071651_TC_DIAG_BENCHMARK_C_HALLUCINATION",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "task_id": "TC_DIAG_BENCHMARK_C_HALLUCINATION",
+  "agent": "worker",
+  "claimed_at": "2026-05-29T07:16:51.389725+00:00",
+  "task_summary": {
+    "action_type": "RUN_COMMAND",
+    "objective": "Run Benchmark C (hallucination) diagnostic: per Mentor #102, disease_associated_genes() returns 2/5 false positives. Execute the benchmark script and capture the detailed false positive cases with gene names and disease associations for analysis."
+  }
+}

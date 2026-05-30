@@ -1,0 +1,46 @@
+{
+  "project_id": "EXP001_GRIDNet",
+  "task_id": "V22C_LAUNCH_GPU2",
+  "action_type": "LAUNCH_RUN",
+  "objective": "Launch V22C on GPU2: single-layer GAT, w_mmd=0.05, w_supcon=0.0, w_expr=0.2, 200 epochs. Tests if expression reconstruction loss mitigates MMD-only collapse while gaining cross-slice alignment.",
+  "allowed_read_files": [
+    "run_v22_single.py",
+    "run_gpu.sh"
+  ],
+  "allowed_write_files": [
+    "logs_v22c/status.json"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "grep -q 'v22c' logs_v22c/status.json 2>/dev/null && echo LAUNCHED || echo NOT_LAUNCHED"
+  },
+  "difficulty": {
+    "level": 2,
+    "note": "Launch training. Requires run_v22_single.py with --w_expr support (from V22_CREATE_RUN_SCRIPT)."
+  },
+  "training_allowed": true,
+  "launch_spec": {
+    "script": "run_v22_single.py",
+    "gpu": 2,
+    "args": {
+      "--name": "v22c",
+      "--gpu": 2,
+      "--w_mmd": 0.05,
+      "--w_supcon": 0.0,
+      "--w_expr": 0.2,
+      "--epochs": 200
+    }
+  },
+  "status": "claimed",
+  "created_at": "2026-05-28T05:24:30+00:00",
+  "claimed_by": "worker",
+  "tick_id": "T_20260528_194608_V22C_LAUNCH_GPU2",
+  "claimed_at": "2026-05-28T19:46:08.657241+00:00"
+}

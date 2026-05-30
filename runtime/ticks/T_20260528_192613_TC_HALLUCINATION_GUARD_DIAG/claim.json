@@ -1,0 +1,11 @@
+{
+  "tick_id": "T_20260528_192613_TC_HALLUCINATION_GUARD_DIAG",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "task_id": "TC_HALLUCINATION_GUARD_DIAG",
+  "agent": "worker",
+  "claimed_at": "2026-05-28T19:26:13.586934+00:00",
+  "task_summary": {
+    "action_type": "RUN_COMMAND",
+    "objective": "DIAGNOSTIC: Investigate Benchmark C hallucination issue (2/5 false positives). Mentor #102: disease_associated_genes() returns genes without SNP-KG confirmation. Run diagnostic to identify which genes produce false positives and check the SNP-KG confirmation logic in layer1."
+  }
+}

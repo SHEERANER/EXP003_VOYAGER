@@ -1,0 +1,52 @@
+=== V22A Diagnostic Report ===
+Date: 2026-05-29T02:52 UTC
+Project: EXP003_VOYAGER (Genomic Variant Interpretation Agent)
+Task: TC_DIAG_V22A_VERIFY_T20260529
+
+--- Findings ---
+
+(a) Does V22A checkpoint exist?
+    NO. No V22A checkpoints, run scripts (run_v22_single.py), or log directories 
+    exist in EXP003_VOYAGER. The only V22-related artifacts are:
+    - task_cards/claimed/V22C_LAUNCH_GPU2.short.yaml (V22C, not V22A, also claimed)
+    - runtime/ticks/T_20260528_194608_V22C_LAUNCH_GPU2/
+    These are V22C, a GPU training launch task for GRIDNet-style training.
+
+(b) Is 0.6093 reproducible?
+    NO. The metric "ARI=0.6093" and "v20d_mmd0030=0.4652" referenced in the 
+    task card objective do not exist in EXP003_VOYAGER. These appear to be 
+    metrics from EXP001_GRIDNet, a different experiment project. EXP003_VOYAGER 
+    measures "full_pipeline_quality" (currently 0.846, target 0.8, reached=true).
+
+(c) Should STATUS.yaml best section be updated?
+    NOT APPLICABLE. STATUS.yaml does not contain a "best" section. It contains:
+    - target: { primary_metric: full_pipeline_quality, goal: 0.8, current_value: 0.846, reached: true }
+    - No "best" key, no "v20d_mmd0030", no "ARI" values.
+    The task card's premise appears to reference EXP001_GRIDNet's STATUS.yaml,
+    not EXP003_VOYAGER's. This may be a task card generation error (cross-project 
+    context leakage).
+
+(d) Recommended next steps:
+    1. CLARIFY: Confirm whether this diagnostic task was intended for EXP001_GRIDNet 
+       instead of EXP003_VOYAGER. The metrics mentioned (ARI, v20d_mmd0030) are 
+       GRIDNet-specific.
+    2. If intentionally for EXP003_VOYAGER: No action needed — the project's 
+       STATUS.yaml is correct (quality 0.846, target reached). No "best" section 
+       needs updating.
+    3. If intended for EXP001_GRIDNet: This task should be re-issued under that 
+       project root.
+    4. The V22C_LAUNCH_GPU2 task is still in "claimed" state — this may need 
+       attention or cleanup.
+
+--- Context Reviewed ---
+- STATUS.yaml: EXP003_VOYAGER, phase2_pipeline, quality=0.846, target reached
+- mentor_advice.current.yaml: 3 entries (#101 worker stuck, #102 Benchmark C 
+  hallucination, #103 Layer 4 stale scores). None reference V22A.
+- result_registry.index.yaml: 1 entry (run_id: best, status: COMPLETED, 
+  date: 2026-05-28). No V22A entry.
+
+--- Conclusion ---
+    V22A is NOT present in EXP003_VOYAGER. The task card objective references 
+    metrics/data from a different project (EXP001_GRIDNet). No artifact was 
+    produced beyond this report. Recommend re-assigning to correct project or 
+    closing as NOT_APPLICABLE.

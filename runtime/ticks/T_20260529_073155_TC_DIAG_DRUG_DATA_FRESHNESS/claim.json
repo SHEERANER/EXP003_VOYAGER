@@ -1,0 +1,11 @@
+{
+  "tick_id": "T_20260529_073155_TC_DIAG_DRUG_DATA_FRESHNESS",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "task_id": "TC_DIAG_DRUG_DATA_FRESHNESS",
+  "agent": "worker",
+  "claimed_at": "2026-05-29T07:31:55.890229+00:00",
+  "task_summary": {
+    "action_type": "RUN_COMMAND",
+    "objective": "Check Layer 4 druggability data freshness: per Mentor #103, scores are 48h stale. Run the drug data refresh script (if available) or check last-modified timestamps on data files. Report whether a refresh is needed and if the refresh script runs successfully."
+  }
+}

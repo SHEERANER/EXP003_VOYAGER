@@ -1,0 +1,11 @@
+{
+  "tick_id": "T_20260529_184942_TC_TCK_BENCHMARK_C",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "task_id": "TC_TCK_BENCHMARK_C",
+  "agent": "worker",
+  "claimed_at": "2026-05-29T18:49:42.771137+00:00",
+  "task_summary": {
+    "action_type": "RUN_SMOKE_TEST",
+    "objective": "Run Benchmark C (hallucination resistance) smoke test to quantify 2/5 false positive rate in disease-gene association via run_multi_benchmark.py"
+  }
+}

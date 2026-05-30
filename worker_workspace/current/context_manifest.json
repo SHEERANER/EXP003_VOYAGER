@@ -1,0 +1,17 @@
+{
+  "task_id": "ADV020_RUN_PIPELINE",
+  "materialized_at": "2026-05-29T13:45:00+00:00",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "files": [
+    { "relative": "scripts/full_pipeline_test.py", "size": 5158 },
+    { "relative": "STATUS.yaml", "size": 2792 }
+  ],
+  "task_card_size": 1296,
+  "total_bytes": 6000,
+  "training_allowed": false,
+  "budget": {
+    "max_visible_files": 8,
+    "max_visible_bytes": 120000,
+    "max_allowed_input_files": 3
+  }
+}

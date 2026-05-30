@@ -1,0 +1,22 @@
+{
+  "tick_id": "T_20260528_184221_UNKNOWN",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "status": "done",
+  "completed_at": "2026-05-28T18:43:19.436229+00:00",
+  "artifacts": [
+    {
+      "requested_path": "runtime/hallucination_diag_20260529_0243.json",
+      "resolved_path": "runtime/hallucination_diag_20260529_0243.json",
+      "resolved": true,
+      "mtime": "2026-05-28T18:43:10.660171+00:00",
+      "size": 3103,
+      "sha256": "ba9922d0d0e99982715d949dc8996061bb0cb5a11e96a19ba967df013de6b793"
+    }
+  ],
+  "note": "",
+  "claim": {
+    "task_id": "UNKNOWN",
+    "agent": "worker",
+    "claimed_at": "2026-05-28T18:42:21.417244+00:00"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "tick_id": "T_20260528_184148_REFRESH_DRUGGABILITY_003",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "task_id": "REFRESH_DRUGGABILITY_003",
+  "agent": "worker",
+  "claimed_at": "2026-05-28T18:41:48.609700+00:00",
+  "task_summary": {
+    "action_type": "RUN_COMMAND",
+    "objective": "Refresh stale Layer 4 druggability scores (48h old). Re-run layer4_druggability.py to fetch latest DrugBank/OpenTargets data."
+  }
+}

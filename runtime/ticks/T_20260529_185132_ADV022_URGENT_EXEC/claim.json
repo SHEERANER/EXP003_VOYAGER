@@ -1,0 +1,8 @@
+{
+  "tick_id": "T_20260529_185132_ADV022_URGENT_EXEC",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "task_id": "ADV022_URGENT_EXEC",
+  "agent": "worker",
+  "claimed_at": "2026-05-29T18:51:32.126687+00:00",
+  "note": "Task card placed directly in workspace by Mentor (ADV-022 escalation). No normal claim path."
+}

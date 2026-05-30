@@ -1,0 +1,16 @@
+# takeover_trigger.yaml — test stub for acceptance testing
+triggered_at: "2026-05-28T13:40:00+08:00"
+reason: "Worker no-action loop: 3 consecutive ticks without artifact"
+worker_state: stuck
+consecutive_no_action_ticks: 3
+last_tick_id: "T_20260528_133000_adv099-go-check"
+recommendation: "TaskCompiler should create a diagnostic or unblock task"
+
+# RESOLVED by resolve_stale_takeover.py
+resolved_at: 2026-05-29T06:19:48.611110+00:00
+
+# RESOLVED by resolve_stale_takeover.py
+resolved_at: 2026-05-29T08:11:41.806080+00:00
+
+# RESOLVED by resolve_stale_takeover.py
+resolved_at: 2026-05-29T14:49:25.437634+00:00

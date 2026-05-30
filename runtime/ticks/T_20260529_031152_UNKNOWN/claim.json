@@ -1,0 +1,11 @@
+{
+  "tick_id": "T_20260529_031152_UNKNOWN",
+  "project_root": "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER",
+  "task_id": "UNKNOWN",
+  "agent": "worker",
+  "claimed_at": "2026-05-29T03:11:52.164080+00:00",
+  "task_summary": {
+    "action_type": "RUN_COMMAND",
+    "objective": "Refresh Layer 4 druggability data. Mentor #103 reports druggability scores are >48h stale. Run the drug data refresh script to pull latest DrugBank/OpenTargets data."
+  }
+}

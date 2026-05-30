@@ -1,0 +1,11 @@
+# Active Task Consistency Check
+# Generated: 2026-05-28T05:22:54Z
+# Project: /data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER
+# Inconsistencies: 1
+
+generated: 2026-05-28T05:22:54Z
+project_root: "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER"
+total_inconsistencies: 1
+
+inconsistencies:
+  - "INCONSISTENCY: active_task=none but 3 pending task cards exist"

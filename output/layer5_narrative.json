@@ -1,0 +1,572 @@
+{
+  "layer": 5,
+  "name": "Multi-Agent Narrative Synthesis",
+  "num_triples": 10,
+  "full_pipeline_quality": 0.846,
+  "quality_target": 0.8,
+  "quality_met": true,
+  "per_triple_quality": {
+    "TCF7L2": 0.833,
+    "APOE": 0.92,
+    "CDKN2B-AS1": 0.68,
+    "PTPN22": 0.89,
+    "MTHFR": 0.88,
+    "FGFR3": 0.9,
+    "HFE": 0.91,
+    "FTO": 0.813,
+    "SOD1": 0.8,
+    "KCNH2": 0.833
+  },
+  "narratives": [
+    {
+      "gene": "TCF7L2",
+      "disease": "type 2 diabetes",
+      "rsid": "rs7903146",
+      "narrative": "Variant rs7903146 affects TCF7L2, which is expressed in Pancreatic endocrine cells, Adipocytes, Hepatocytes. The gene participates in 2 disease-relevant biological pathways and engages in 7 ligand-receptor interactions, supporting its role in type 2 diabetes. TCF7L2 shows moderate druggability (Tier 2: Moderate druggability), with potential for targeted intervention.",
+      "evidence_chain": [
+        {
+          "layer": 1,
+          "step": "rs7903146 \u2192 TCF7L2",
+          "evidence_type": "direct",
+          "rank": 1,
+          "top_k_rank": 1,
+          "score": 40.0,
+          "hit": true
+        },
+        {
+          "layer": 2,
+          "step": "TCF7L2 expression in cell types",
+          "in_hpa": true,
+          "disease_relevant_cell_types": [
+            "Pancreatic endocrine cells",
+            "Adipocytes",
+            "Hepatocytes",
+            "Skeletal myocytes",
+            "Endothelial cells"
+          ],
+          "num_relevant_types": 5
+        },
+        {
+          "layer": 3,
+          "step": "TCF7L2 pathway & cell communication",
+          "disease_go_hits": 2,
+          "ppi_neighbors": 50,
+          "ligand_receptor_pairs": 7,
+          "communication_score": 0.867
+        },
+        {
+          "layer": 4,
+          "step": "TCF7L2 druggability assessment",
+          "tier": "Tier 2: Moderate druggability",
+          "score": 0.5,
+          "reasons": [
+            "Tclin: clinically validated drug target",
+            "PPI-linked to Tclin targets: ['AR', 'AR']"
+          ]
+        }
+      ],
+      "quality_scores": {
+        "variant_gene_link": 1.0,
+        "cell_type_expression": 1.0,
+        "pathway_relevance": 0.6666666666666666,
+        "communication_context": 1.0,
+        "druggability_assessment": 0.5
+      },
+      "full_pipeline_quality": 0.833
+    },
+    {
+      "gene": "APOE",
+      "disease": "Alzheimer disease",
+      "rsid": "rs429358",
+      "narrative": "Variant rs429358 affects APOE, which is expressed in Astrocytes, Microglial cells, Oligodendrocytes. The gene participates in 10 disease-relevant biological pathways and engages in 8 ligand-receptor interactions, supporting its role in Alzheimer disease. APOE is a highly druggable target (Tier 1: High druggability), offering therapeutic opportunities.",
+      "evidence_chain": [
+        {
+          "layer": 1,
+          "step": "rs429358 \u2192 APOE",
+          "evidence_type": "direct",
+          "rank": 1,
+          "top_k_rank": 1,
+          "score": 70.0,
+          "hit": true
+        },
+        {
+          "layer": 2,
+          "step": "APOE expression in cell types",
+          "in_hpa": true,
+          "disease_relevant_cell_types": [
+            "Astrocytes",
+            "Microglial cells",
+            "Oligodendrocytes",
+            "Oligodendrocyte precursor cells",
+            "Excitatory neurons"
+          ],
+          "num_relevant_types": 7
+        },
+        {
+          "layer": 3,
+          "step": "APOE pathway & cell communication",
+          "disease_go_hits": 10,
+          "ppi_neighbors": 50,
+          "ligand_receptor_pairs": 8,
+          "communication_score": 1.0
+        },
+        {
+          "layer": 4,
+          "step": "APOE druggability assessment",
+          "tier": "Tier 1: High druggability",
+          "score": 0.6,
+          "reasons": [
+            "Tclin: clinically validated drug target",
+            "druggable GO categories: ['transporter', 'secreted']"
+          ]
+        }
+      ],
+      "quality_scores": {
+        "variant_gene_link": 1.0,
+        "cell_type_expression": 1.0,
+        "pathway_relevance": 1.0,
+        "communication_context": 1.0,
+        "druggability_assessment": 0.6
+      },
+      "full_pipeline_quality": 0.92
+    },
+    {
+      "gene": "CDKN2B-AS1",
+      "disease": "coronary artery disease",
+      "rsid": "rs10757278",
+      "narrative": "Variant rs10757278 affects CDKN2B-AS1, which is expressed in Endothelial cells, Smooth muscle cells, Macrophages. The gene participates in 3 disease-relevant biological pathways supporting its role in coronary artery disease. CDKN2B-AS1 shows moderate druggability (Tier 2: Moderate druggability), with potential for targeted intervention.",
+      "evidence_chain": [
+        {
+          "layer": 1,
+          "step": "rs10757278 \u2192 CDKN2B-AS1",
+          "evidence_type": "direct",
+          "rank": 4,
+          "top_k_rank": 4,
+          "score": 10.0,
+          "hit": true
+        },
+        {
+          "layer": 2,
+          "step": "CDKN2B-AS1 expression in cell types",
+          "in_hpa": false,
+          "disease_relevant_cell_types": [
+            "Endothelial cells",
+            "Smooth muscle cells",
+            "Macrophages"
+          ],
+          "num_relevant_types": 3
+        },
+        {
+          "layer": 3,
+          "step": "CDKN2B-AS1 pathway & cell communication",
+          "disease_go_hits": 3,
+          "ppi_neighbors": 2,
+          "ligand_receptor_pairs": 0,
+          "communication_score": 0.412
+        },
+        {
+          "layer": 4,
+          "step": "CDKN2B-AS1 druggability assessment",
+          "tier": "Tier 2: Moderate druggability",
+          "score": 0.4,
+          "reasons": [
+            "Tclin: clinically validated drug target"
+          ]
+        }
+      ],
+      "quality_scores": {
+        "variant_gene_link": 1.0,
+        "cell_type_expression": 1.0,
+        "pathway_relevance": 1.0,
+        "communication_context": 0.0,
+        "druggability_assessment": 0.4
+      },
+      "full_pipeline_quality": 0.68
+    },
+    {
+      "gene": "PTPN22",
+      "disease": "rheumatoid arthritis",
+      "rsid": "rs2476601",
+      "narrative": "Variant rs2476601 affects PTPN22, which is expressed in T-cells, B-cells, Macrophages. The gene participates in 7 disease-relevant biological pathways and engages in 13 ligand-receptor interactions, supporting its role in rheumatoid arthritis. PTPN22 shows moderate druggability (Tier 2: Moderate druggability), with potential for targeted intervention.",
+      "evidence_chain": [
+        {
+          "layer": 1,
+          "step": "rs2476601 \u2192 PTPN22",
+          "evidence_type": "direct",
+          "rank": 1,
+          "top_k_rank": 1,
+          "score": 45.0,
+          "hit": true
+        },
+        {
+          "layer": 2,
+          "step": "PTPN22 expression in cell types",
+          "in_hpa": true,
+          "disease_relevant_cell_types": [
+            "T-cells",
+            "B-cells",
+            "Macrophages",
+            "Synoviocytes",
+            "Neutrophils"
+          ],
+          "num_relevant_types": 7
+        },
+        {
+          "layer": 3,
+          "step": "PTPN22 pathway & cell communication",
+          "disease_go_hits": 7,
+          "ppi_neighbors": 50,
+          "ligand_receptor_pairs": 13,
+          "communication_score": 1.0
+        },
+        {
+          "layer": 4,
+          "step": "PTPN22 druggability assessment",
+          "tier": "Tier 2: Moderate druggability",
+          "score": 0.45,
+          "reasons": [
+            "Tclin: clinically validated drug target",
+            "PPI-linked to Tclin targets: ['EGFR']"
+          ]
+        }
+      ],
+      "quality_scores": {
+        "variant_gene_link": 1.0,
+        "cell_type_expression": 1.0,
+        "pathway_relevance": 1.0,
+        "communication_context": 1.0,
+        "druggability_assessment": 0.45
+      },
+      "full_pipeline_quality": 0.89
+    },
+    {
+      "gene": "MTHFR",
+      "disease": "homocysteine metabolism disorder",
+      "rsid": "rs1801133",
+      "narrative": "Variant rs1801133 affects MTHFR, which is expressed in Hepatocytes, Endothelial cells, Proximal tubular cells. The gene participates in 5 disease-relevant biological pathways and engages in 8 ligand-receptor interactions, supporting its role in homocysteine metabolism disorder. MTHFR shows moderate druggability (Tier 2: Moderate druggability), with potential for targeted intervention.",
+      "evidence_chain": [
+        {
+          "layer": 1,
+          "step": "rs1801133 \u2192 MTHFR",
+          "evidence_type": "direct",
+          "rank": 1,
+          "top_k_rank": 1,
+          "score": 60.0,
+          "hit": true
+        },
+        {
+          "layer": 2,
+          "step": "MTHFR expression in cell types",
+          "in_hpa": true,
+          "disease_relevant_cell_types": [
+            "Hepatocytes",
+            "Endothelial cells",
+            "Proximal tubular cells",
+            "Neurons"
+          ],
+          "num_relevant_types": 4
+        },
+        {
+          "layer": 3,
+          "step": "MTHFR pathway & cell communication",
+          "disease_go_hits": 5,
+          "ppi_neighbors": 50,
+          "ligand_receptor_pairs": 8,
+          "communication_score": 1.0
+        },
+        {
+          "layer": 4,
+          "step": "MTHFR druggability assessment",
+          "tier": "Tier 2: Moderate druggability",
+          "score": 0.4,
+          "reasons": [
+            "Tclin: clinically validated drug target"
+          ]
+        }
+      ],
+      "quality_scores": {
+        "variant_gene_link": 1.0,
+        "cell_type_expression": 1.0,
+        "pathway_relevance": 1.0,
+        "communication_context": 1.0,
+        "druggability_assessment": 0.4
+      },
+      "full_pipeline_quality": 0.88
+    },
+    {
+      "gene": "FGFR3",
+      "disease": "achondroplasia",
+      "rsid": "rs121908548",
+      "narrative": "Variant rs121908548 affects FGFR3, which is expressed in Chondrocytes, Osteoblasts, Fibroblasts. The gene participates in 4 disease-relevant biological pathways and engages in 4 ligand-receptor interactions, supporting its role in achondroplasia. FGFR3 shows moderate druggability (Tier 2: Moderate druggability), with potential for targeted intervention.",
+      "evidence_chain": [
+        {
+          "layer": 1,
+          "step": "rs121908548 \u2192 FGFR3",
+          "evidence_type": "curated_literature",
+          "rank": 1,
+          "top_k_rank": 1,
+          "score": 40.0,
+          "hit": true
+        },
+        {
+          "layer": 2,
+          "step": "FGFR3 expression in cell types",
+          "in_hpa": true,
+          "disease_relevant_cell_types": [
+            "Chondrocytes",
+            "Osteoblasts",
+            "Fibroblasts"
+          ],
+          "num_relevant_types": 3
+        },
+        {
+          "layer": 3,
+          "step": "FGFR3 pathway & cell communication",
+          "disease_go_hits": 4,
+          "ppi_neighbors": 50,
+          "ligand_receptor_pairs": 4,
+          "communication_score": 0.94
+        },
+        {
+          "layer": 4,
+          "step": "FGFR3 druggability assessment",
+          "tier": "Tier 2: Moderate druggability",
+          "score": 0.5,
+          "reasons": [
+            "Tclin: clinically validated drug target",
+            "druggable GO categories: ['enzyme']"
+          ]
+        }
+      ],
+      "quality_scores": {
+        "variant_gene_link": 1.0,
+        "cell_type_expression": 1.0,
+        "pathway_relevance": 1.0,
+        "communication_context": 1.0,
+        "druggability_assessment": 0.5
+      },
+      "full_pipeline_quality": 0.9
+    },
+    {
+      "gene": "HFE",
+      "disease": "hereditary hemochromatosis",
+      "rsid": "rs1799945",
+      "narrative": "Variant rs1799945 affects HFE, which is expressed in Hepatocytes, Enterocytes, Pancreatic endocrine cells. The gene participates in 9 disease-relevant biological pathways and engages in 2 ligand-receptor interactions, supporting its role in hereditary hemochromatosis. HFE shows moderate druggability (Tier 2: Moderate druggability), with potential for targeted intervention.",
+      "evidence_chain": [
+        {
+          "layer": 1,
+          "step": "rs1799945 \u2192 HFE",
+          "evidence_type": "direct",
+          "rank": 1,
+          "top_k_rank": 1,
+          "score": 60.0,
+          "hit": true
+        },
+        {
+          "layer": 2,
+          "step": "HFE expression in cell types",
+          "in_hpa": true,
+          "disease_relevant_cell_types": [
+            "Hepatocytes",
+            "Enterocytes",
+            "Pancreatic endocrine cells",
+            "Cardiomyocytes",
+            "Macrophages"
+          ],
+          "num_relevant_types": 5
+        },
+        {
+          "layer": 3,
+          "step": "HFE pathway & cell communication",
+          "disease_go_hits": 9,
+          "ppi_neighbors": 39,
+          "ligand_receptor_pairs": 2,
+          "communication_score": 0.754
+        },
+        {
+          "layer": 4,
+          "step": "HFE druggability assessment",
+          "tier": "Tier 2: Moderate druggability",
+          "score": 0.55,
+          "reasons": [
+            "Tclin: clinically validated drug target",
+            "druggable GO categories: ['secreted']",
+            "PPI-linked to Tclin targets: ['HFE']"
+          ]
+        }
+      ],
+      "quality_scores": {
+        "variant_gene_link": 1.0,
+        "cell_type_expression": 1.0,
+        "pathway_relevance": 1.0,
+        "communication_context": 1.0,
+        "druggability_assessment": 0.55
+      },
+      "full_pipeline_quality": 0.91
+    },
+    {
+      "gene": "FTO",
+      "disease": "obesity",
+      "rsid": "rs9939609",
+      "narrative": "Variant rs9939609 affects FTO, which is expressed in Adipocytes, Hypothalamic neurons, Skeletal myocytes. The gene participates in 2 disease-relevant biological pathways and engages in 7 ligand-receptor interactions, supporting its role in obesity. FTO shows moderate druggability (Tier 2: Moderate druggability), with potential for targeted intervention.",
+      "evidence_chain": [
+        {
+          "layer": 1,
+          "step": "rs9939609 \u2192 FTO",
+          "evidence_type": "direct",
+          "rank": 1,
+          "top_k_rank": 1,
+          "score": 39.0,
+          "hit": true
+        },
+        {
+          "layer": 2,
+          "step": "FTO expression in cell types",
+          "in_hpa": true,
+          "disease_relevant_cell_types": [
+            "Adipocytes",
+            "Hypothalamic neurons",
+            "Skeletal myocytes",
+            "Hepatocytes",
+            "Pancreatic endocrine cells"
+          ],
+          "num_relevant_types": 5
+        },
+        {
+          "layer": 3,
+          "step": "FTO pathway & cell communication",
+          "disease_go_hits": 2,
+          "ppi_neighbors": 50,
+          "ligand_receptor_pairs": 7,
+          "communication_score": 0.867
+        },
+        {
+          "layer": 4,
+          "step": "FTO druggability assessment",
+          "tier": "Tier 2: Moderate druggability",
+          "score": 0.4,
+          "reasons": [
+            "Tclin: clinically validated drug target"
+          ]
+        }
+      ],
+      "quality_scores": {
+        "variant_gene_link": 1.0,
+        "cell_type_expression": 1.0,
+        "pathway_relevance": 0.6666666666666666,
+        "communication_context": 1.0,
+        "druggability_assessment": 0.4
+      },
+      "full_pipeline_quality": 0.813
+    },
+    {
+      "gene": "SOD1",
+      "disease": "amyotrophic lateral sclerosis",
+      "rsid": "rs121909830",
+      "narrative": "Variant rs121909830 affects SOD1, which is expressed in Motor neurons, Astrocytes, Microglial cells. The gene participates in 11 disease-relevant biological pathways and engages in 1 ligand-receptor interactions, supporting its role in amyotrophic lateral sclerosis. SOD1 shows moderate druggability (Tier 2: Moderate druggability), with potential for targeted intervention.",
+      "evidence_chain": [
+        {
+          "layer": 1,
+          "step": "rs121909830 \u2192 SOD1",
+          "evidence_type": "curated_literature",
+          "rank": 1,
+          "top_k_rank": 1,
+          "score": 40.0,
+          "hit": true
+        },
+        {
+          "layer": 2,
+          "step": "SOD1 expression in cell types",
+          "in_hpa": true,
+          "disease_relevant_cell_types": [
+            "Motor neurons",
+            "Astrocytes",
+            "Microglial cells",
+            "Oligodendrocytes",
+            "Skeletal myocytes"
+          ],
+          "num_relevant_types": 5
+        },
+        {
+          "layer": 3,
+          "step": "SOD1 pathway & cell communication",
+          "disease_go_hits": 11,
+          "ppi_neighbors": 50,
+          "ligand_receptor_pairs": 1,
+          "communication_score": 0.76
+        },
+        {
+          "layer": 4,
+          "step": "SOD1 druggability assessment",
+          "tier": "Tier 2: Moderate druggability",
+          "score": 0.5,
+          "reasons": [
+            "Tclin: clinically validated drug target",
+            "druggable GO categories: ['secreted']"
+          ]
+        }
+      ],
+      "quality_scores": {
+        "variant_gene_link": 1.0,
+        "cell_type_expression": 1.0,
+        "pathway_relevance": 1.0,
+        "communication_context": 0.5,
+        "druggability_assessment": 0.5
+      },
+      "full_pipeline_quality": 0.8
+    },
+    {
+      "gene": "KCNH2",
+      "disease": "long QT syndrome",
+      "rsid": "rs121434634",
+      "narrative": "Variant rs121434634 affects KCNH2, which is expressed in Cardiomyocytes, Purkinje cells. The gene participates in 23 disease-relevant biological pathways and engages in 13 ligand-receptor interactions, supporting its role in long QT syndrome. KCNH2 shows moderate druggability (Tier 2: Moderate druggability), with potential for targeted intervention.",
+      "evidence_chain": [
+        {
+          "layer": 1,
+          "step": "rs121434634 \u2192 KCNH2",
+          "evidence_type": "curated_literature",
+          "rank": 1,
+          "top_k_rank": 1,
+          "score": 40.0,
+          "hit": true
+        },
+        {
+          "layer": 2,
+          "step": "KCNH2 expression in cell types",
+          "in_hpa": true,
+          "disease_relevant_cell_types": [
+            "Cardiomyocytes",
+            "Purkinje cells"
+          ],
+          "num_relevant_types": 2
+        },
+        {
+          "layer": 3,
+          "step": "KCNH2 pathway & cell communication",
+          "disease_go_hits": 23,
+          "ppi_neighbors": 50,
+          "ligand_receptor_pairs": 13,
+          "communication_score": 1.0
+        },
+        {
+          "layer": 4,
+          "step": "KCNH2 druggability assessment",
+          "tier": "Tier 2: Moderate druggability",
+          "score": 0.5,
+          "reasons": [
+            "Tclin: clinically validated drug target",
+            "druggable GO categories: ['channel']"
+          ]
+        }
+      ],
+      "quality_scores": {
+        "variant_gene_link": 1.0,
+        "cell_type_expression": 0.6666666666666666,
+        "pathway_relevance": 1.0,
+        "communication_context": 1.0,
+        "druggability_assessment": 0.5
+      },
+      "full_pipeline_quality": 0.833
+    }
+  ]
+}

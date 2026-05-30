@@ -1,0 +1,33 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "task_id": "DIAG_WORKER_STUCK_VOYAGER",
+  "action_type": "RUN_COMMAND",
+  "objective": "Diagnostic: Takeover trigger active (3 ticks no-action). Check Worker state, GPU/process resources, and identify what's blocking progress. Verify pipeline can still run.",
+  "allowed_read_files": [
+    "STATUS.yaml",
+    "runtime/takeover_trigger.yaml",
+    "mentor_advice.yaml"
+  ],
+  "allowed_write_files": [],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "echo '=== Project Status ===' && python3 -c \"import yaml; s=yaml.safe_load(open('STATUS.yaml')); print(f'phase: {s.get(\\\"phase\\\")}, quality: {s.get(\\\"target\\\",{}).get(\\\"current_value\\\")}')\" && echo '=== Takeover Trigger ===' && cat runtime/takeover_trigger.yaml && echo '=== Active Advice ===' && python3 -c \"import yaml; a=yaml.safe_load(open('mentor_advice.yaml')); print(f'entries: {len(a.get(\\\"entries\\\",[]))}')\" && echo 'OK: diagnostic complete'"
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Read-only diagnostic. No code changes."
+  },
+  "training_allowed": false,
+  "status": "claimed",
+  "created_at": "2026-05-28T12:15:04.587535+00:00",
+  "claimed_by": "worker",
+  "tick_id": "T_20260528_174754_DIAG_WORKER_STUCK_VOYAGER",
+  "claimed_at": "2026-05-28T17:47:54.092918+00:00"
+}

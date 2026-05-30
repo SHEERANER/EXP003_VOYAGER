@@ -1,0 +1,17 @@
+# Internal Agent Status
+# Generated: 2026-05-28T09:13:14.961267+00:00
+# Project: EXP003_VOYAGER
+
+generated_at: "2026-05-28T09:13:14.961267+00:00"
+project_root: "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER"
+project_id: "EXP003_VOYAGER"
+agent_count: 1
+
+agents:
+    name: "delegate_task"
+    status: "unknown_agent_type"
+    output_files_found: 0
+    scripts_found: 0
+    latest_output: null
+    metric: null
+    summary: "Agent type not in known mappings. Needs human review."

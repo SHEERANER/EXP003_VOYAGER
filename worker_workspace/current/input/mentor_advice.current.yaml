@@ -1,0 +1,6 @@
+advice_id: "ADV-021"
+title: "Fix Curated Variant-Gene Fallback Logic + Re-run Pipeline"
+status: applied
+summary: "Root cause: CURATED_VARIANT_GENE fallback gated on variant_exists_in_kg==False, but FGFR3/SOD1/KCNH2 rsIDs exist in KG (snp_nodes) without gene edges. Fixed: post-ranking curated fallback (lines 308-317 of layer1_variant_gene.py). Run pipeline to verify."
+action: "python3 scripts/full_pipeline_test.py 2>&1"
+expected: "quality ~0.844 (target 0.8)"

@@ -1,0 +1,38 @@
+{
+  "project_id": "EXP003_VOYAGER",
+  "task_id": "DIAG_TAKEOVER_001",
+  "action_type": "RUN_COMMAND",
+  "objective": "Diagnose takeover trigger: run full_pipeline_test.py to verify pipeline integrity and unblock Worker. Identify what caused 3-tick no-action state.",
+  "allowed_read_files": [
+    "scripts/full_pipeline_test.py",
+    "runtime/takeover_trigger.yaml",
+    "STATUS.yaml"
+  ],
+  "allowed_write_files": [
+    "runtime/takeover_diag_result.json"
+  ],
+  "forbidden_globs": [
+    "**/archive/**",
+    "**/.archive/**",
+    "**/runs/**",
+    "**/logs/**",
+    "**/logs_v*/**",
+    "**/train_v*.py"
+  ],
+  "success_check": {
+    "command": "test -f runtime/takeover_diag_result.json && python3 -c \"import json; d=json.load(open('runtime/takeover_diag_result.json')); assert 'pipeline_quality' in d; print('OK')\""
+  },
+  "difficulty": {
+    "level": 1,
+    "note": "Run existing diag script to check pipeline health. No code changes."
+  },
+  "training_allowed": false,
+  "run_spec": {
+    "command": "cd /data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER && /opt/miniforge/envs/STARNet/bin/python scripts/full_pipeline_test.py 2>&1 | tee /tmp/voyager_pipeline_diag.log; python3 -c \"import json; q=0.0; [exec('q=float(l.split(\\\"quality\\\")[-1].split(\\\">\\\")[-1].split(\\\"=\\\")[-1].strip().split()[0]))' if 'quality' in l and 'pipeline' in l.lower() else None for l in open('/tmp/voyager_pipeline_diag.log')]; json.dump({'pipeline_quality': q, 'timestamp': __import__('datetime').datetime.now().isoformat(), 'diagnostic_ran': True}, open('runtime/takeover_diag_result.json','w'))\""
+  },
+  "status": "claimed",
+  "created_at": "2026-05-28T04:25:50+00:00",
+  "claimed_by": "worker",
+  "tick_id": "T_20260528_160636_DIAG_TAKEOVER_001",
+  "claimed_at": "2026-05-28T16:06:36.934240+00:00"
+}

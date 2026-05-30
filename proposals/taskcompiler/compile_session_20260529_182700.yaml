@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-05-29T18:27:00.648660+00:00",
+  "project_id": "EXP003_VOYAGER",
+  "summary": {
+    "has_project_brief": true,
+    "has_evolution_tree": true,
+    "has_result_registry": true,
+    "has_mentor_advice": true,
+    "active_advice_entries": 3,
+    "has_takeover_trigger": false
+  },
+  "cards_written": [
+    "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/task_cards/pending/TC_TCK_REFRESH_DRUG.short.yaml",
+    "/data/zhangshichen/jiuxing/research/experiments/EXP003_VOYAGER/task_cards/pending/TC_TCK_BENCHMARK_C.short.yaml"
+  ]
+}

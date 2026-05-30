@@ -1,0 +1,10 @@
+{
+  "benchmark": "C_Hallucination_Diagnostic",
+  "task_id": "TC_DIAG_BENCHMARK_C_HALLUCINATION",
+  "tick_id": "T_20260529_071651_TC_DIAG_BENCHMARK_C_HALLUCINATION",
+  "mentor_advice": 102,
+  "existing_report": true,
+  "report_false_positives": 3,
+  "report_hallucination_rate": 0.4,
+  "diagnostic_ran": true
+}
